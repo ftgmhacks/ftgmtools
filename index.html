@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+  <title>FTGM Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Nova+Square&family=Kanit&family=Baumans&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Kanit', sans-serif;
+      background-color: #0a0a1a;
+      color: white;
+      overflow-x: hidden;
+      text-align: center;
+    }
+    #particles-js {
+      position: fixed;
+      width: 100%; height: 100%;
+      top: 0; left: 0; z-index: -1;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .title {
+      font-family: 'Audiowide', cursive;
+      font-size: 2.5rem;
+      color: #00ffff;
+      text-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      font-family: 'Nova Square', cursive;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 20px;
+      justify-items: center;
+      margin-bottom: 40px;
+    }
+    .tool-box {
+      width: 100px;
+      padding: 10px;
+      background-color: rgba(0, 0, 0, 0.3);
+      border: 2px solid #00ffff;
+      border-radius: 15px;
+      transition: transform .3s ease;
+    }
+    .tool-box:hover {
+      transform: scale(1.03);
+      cursor: pointer;
+    }
+    .tool-icon {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 8px;
+    }
+    .tool-name {
+      font-size: 0.85rem;
+      color: white;
+      word-break: break-word;
+    }
+    .footer {
+      margin-top: 30px;
+      padding: 20px;
+    }
+    .footer-button {
+      display: inline-block;
+      padding: 12px 30px;
+      background-color: #25D366;
+      color: white;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+      font-weight: bold;
+    }
+    .footer-button:hover {
+      background-color: #128C7E;
+    }
+    .watermark {
+      font-family: 'Baumans', cursive;
+      color: #5DBD83;
+      font-size: 0.9rem;
+      margin-top: 15px;
+    }
+    /* Popup Styles */
+    .popup-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    .popup-content {
+      background: #1a1a2e;
+      border: 2px solid #00ffff;
+      border-radius: 15px;
+      max-width: 90%;
+      padding: 20px;
+      text-align: center;
+    }
+    .popup-image {
+      max-width: 100%;
+      border-radius: 10px;
+    }
+    .popup-title {
+      font-family: 'Audiowide', cursive;
+      font-size: 1.5rem;
+      margin: 10px 0;
+    }
+    .popup-message {
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+    .popup-buttons {
+      display: flex;
+      justify-content: space-around;
+      gap: 10px;
+    }
+    .popup-btn {
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      text-decoration: none;
+      color: white;
+    }
+    .popup-btn.primary {
+      background-color: #007BFF;
+    }
+    .popup-btn.secondary {
+      background-color: #dc3545;
+    }
+    /* Report Bug Section */
+    .report-bug-container {
+      margin-top: 40px;
+      padding: 20px;
+      background-color: rgba(0, 0, 0, 0.3);
+      border: 2px solid #00ffff;
+      border-radius: 15px;
+    }
+    .report-bug-container h3 {
+      font-family: 'Nova Square', cursive;
+      color: #00ffff;
+      margin-bottom: 20px;
+    }
+    .report-bug-container input, .report-bug-container textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #00ffff;
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .report-bug-container textarea {
+      height: 100px;
+    }
+    .report-bug-container button {
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    .report-bug-container button:hover {
+      background-color: #218838;
+    }
+  </style>
+</head>
+<body>
+  <div id="particles-js"></div>
+  <div class="container">
+    <div class="title" id="mainTitle">FTGM Tools</div>
+    <div class="subtitle" id="mainSubtitle">A G.O.A.T Tool By Rana Faisal Ali</div>
+    <div class="tool-grid" id="tools"></div>
+    
+    <div id="popup-overlay" class="popup-overlay">
+      <div class="popup-content">
+        <img id="popup-image" class="popup-image" src="" alt="Popup Image"/>
+        <h2 id="popup-title" class="popup-title"></h2>
+        <p id="popup-message" class="popup-message"></p>
+        <div class="popup-buttons">
+          <a id="popup-btn1" class="popup-btn primary" href="" target="_blank"></a>
+          <button id="popup-btn2" class="popup-btn secondary">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://whatsapp.com/channel/0029VbAVaylCnA7pF6IP0R46" target="_blank" class="footer-button">Join My WhatsApp Channel</a>
+      <div class="watermark" style="margin-top: 20px;">© Developed By Rana Faisal Ali | FTGM HACKS</div>
+    </div>
+    
+    <div class="report-bug-container">
+      <h3>Report a Bug or Suggestion</h3>
+      <input type="email" id="bug-email" placeholder="Your Email (e.g., example@gmail.com)" required/>
+      <textarea id="bug-message" placeholder="Describe the bug or suggestion..." required></textarea>
+      <button id="send-bug-btn">Send</button>
+      <p id="bug-status" style="margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 60, density: { enable: true, value_area: 800 }},
+        color: { value: "#00ffff" },
+        shape: { type: "edge" },
+        opacity: { value: 0.6, random: true },
+        size: { value: 10, random: true },
+        line_linked: {
+          enable: true,
+          distance: 140,
+          color: "#00ffcc",
+          opacity: 0.4,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 3,
+          direction: "none",
+          out_mode: "bounce"
+        }
+      },
+      interactivity: {
+        events: { onhover: { enable: true, mode: "repulse" }},
+      },
+      retina_detect: true
+    });
+
+    const firebaseConfig = {
+      databaseURL: "https://ftgmtools-b85e5-default-rtdb.firebaseio.com/",
+    };
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    const toolsRef = database.ref('tools');
+    const settingsRef = database.ref('settings');
+    const reportsRef = database.ref('reports');
+    
+    const grid = document.getElementById('tools');
+    
+    // Yahan URL check karne ka naya logic aayega
+    function checkUrlAndOpen(url) {
+      // Check if it's a simple HTML file name
+      if (url.endsWith('.html')) {
+        // Construct the full GitHub Pages URL. Replace 'your-username' and 'your-repo' with your actual details.
+        const githubUrl = `https://your-username.github.io/your-repo/${url}`;
+        
+        // Use Fetch to check if the file exists
+        fetch(githubUrl, { method: 'HEAD' })
+          .then(response => {
+            if (response.ok) {
+              window.location.href = githubUrl;
+            } else {
+              alert("Error: File not found on GitHub. Please check the filename or URL.");
+            }
+          })
+          .catch(() => {
+            alert("Network error. Could not check for file on GitHub.");
+          });
+      } else {
+        // For regular external links
+        window.location.href = url;
+      }
+    }
+    
+    toolsRef.on('value', (snapshot) => {
+      const tools = snapshot.val();
+      grid.innerHTML = '';
+      if (tools) {
+        Object.values(tools).forEach(tool => {
+          const div = document.createElement('div');
+          div.className = 'tool-box';
+          div.onclick = () => {
+            navigator.clipboard.writeText(tool.url).catch(() => {});
+            checkUrlAndOpen(tool.url); // Use the new function
+          };
+          div.innerHTML = `
+            <img src="${tool.icon}" class="tool-icon" alt="${tool.name}"/>
+            <div class="tool-name">${tool.name}</div>
+          `;
+          grid.appendChild(div);
+        });
+      }
+    });
+
+    settingsRef.on('value', (snapshot) => {
+      const settings = snapshot.val();
+      if (settings) {
+        if (settings.title) {
+          document.getElementById('mainTitle').innerText = settings.title;
+        }
+        if (settings.subtitle) {
+          document.getElementById('mainSubtitle').innerText = settings.subtitle;
+        }
+        
+        // Handle Popup
+        const popupOverlay = document.getElementById('popup-overlay');
+        const popupBtn2 = document.getElementById('popup-btn2');
+        if (settings.popup && settings.popup.show) {
+          document.getElementById('popup-image').src = settings.popup.image;
+          document.getElementById('popup-title').innerText = settings.popup.title;
+          document.getElementById('popup-message').innerText = settings.popup.message;
+          document.getElementById('popup-btn1').innerText = settings.popup.button1Name;
+          document.getElementById('popup-btn1').href = settings.popup.button1Link;
+          popupBtn2.innerText = settings.popup.button2Name;
+          popupOverlay.style.display = 'flex';
+          popupBtn2.onclick = () => {
+            popupOverlay.style.display = 'none';
+          };
+        } else {
+          popupOverlay.style.display = 'none';
+        }
+      }
+    });
+
+    // Report Bug functionality
+    document.getElementById('send-bug-btn').addEventListener('click', () => {
+      const email = document.getElementById('bug-email').value;
+      const message = document.getElementById('bug-message').value;
+      const statusElement = document.getElementById('bug-status');
+
+      if (!email || !message) {
+        statusElement.innerText = 'Please fill out both fields.';
+        statusElement.style.color = 'red';
+        return;
+      }
+      if (!email.endsWith('@gmail.com')) {
+        statusElement.innerText = 'Email must end with @gmail.com.';
+        statusElement.style.color = 'red';
+        return;
+      }
+
+      reportsRef.push({
+        email: email,
+        message: message,
+        timestamp: new Date().toISOString()
+      }).then(() => {
+        statusElement.innerText = 'Report sent successfully! Thank you.';
+        statusElement.style.color = 'lightgreen';
+        document.getElementById('bug-email').value = '';
+        document.getElementById('bug-message').value = '';
+      }).catch((error) => {
+        statusElement.innerText = 'Error sending report: ' + error.message;
+        statusElement.style.color = 'red';
+      });
+    });
+  </script>
+</body>
+</html>
