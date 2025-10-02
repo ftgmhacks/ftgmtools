@@ -255,6 +255,8 @@
     const settingsRef = database.ref('settings');
     const reportsRef = database.ref('reports');
     
+    const GITHUB_PAGES_URL = "https://github.com/ftgmhacks/ftgmtools/"; // <--- Yahan apna GitHub Pages URL dalna hai
+    
     const grid = document.getElementById('tools');
     
     toolsRef.on('value', (snapshot) => {
@@ -266,7 +268,13 @@
           div.className = 'tool-box';
           div.onclick = () => {
             navigator.clipboard.writeText(tool.url).catch(() => {});
-            window.location.href = tool.url;
+            
+            // Naya logic yahan hai
+            if (tool.url.endsWith('.html')) {
+                window.location.href = GITHUB_PAGES_URL + tool.url;
+            } else {
+                window.location.href = tool.url;
+            }
           };
           div.innerHTML = `
             <img src="${tool.icon}" class="tool-icon" alt="${tool.name}"/>
