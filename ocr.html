@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anon OCR Extractor - Extract Text from Images</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js" defer></script>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+    /* Tooltip styles for icon buttons */
+    [title]:hover::after {
+        content: attr(title);
+        position: absolute;
+        bottom: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        margin-bottom: 5px;
+        background-color: #333;
+        color: #fff;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        white-space: nowrap;
+        z-index: 10;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 border-b border-slate-200">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-3">
+          <img src="https://i.postimg.cc/pXfzRxjh/FTGM-LOGO.png" alt="OCR Logo" class="w-9 h-9 rounded-full" />
+          <h1 class="text-xl font-bold text-slate-900">FTGM TXT Extractor</h1>
+        </div>
+        <nav class="hidden md:flex space-x-8 text-sm font-semibold text-slate-600">
+          <a href="#features" class="hover:text-blue-600 transition-colors">Features</a>
+          <a href="#how-it-works" class="hover:text-blue-600 transition-colors">How It Works</a>
+          <a href="#contact" class="hover:text-blue-600 transition-colors">Join Channel</a>
+        </nav>
+        <button id="menu-btn" class="md:hidden text-slate-600 focus:outline-none">
+          <i class="fas fa-bars fa-lg"></i>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200">
+      <a href="#features" class="block px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100">Features</a>
+      <a href="#how-it-works" class="block px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100">How It Works</a>
+      <a href="#contact" class="block px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100">Join Channel</a>
+    </nav>
+  </header>
+
+  <main class="container mx-auto px-4 py-12 md:py-20">
+
+    <section id="upload" class="text-center mb-24">
+      <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Instantly Extract Text from Any Image</h2>
+      <p class="max-w-2xl mx-auto text-slate-600 md:text-lg mb-10">FTGM TXT Extractor is a in-browser OCR. Your files are never uploaded to a server.</p>
+      
+      <div id="upload-area" class="relative max-w-3xl mx-auto bg-white border-2 border-dashed border-slate-300 rounded-xl p-8 transition-all hover:border-blue-500 hover:bg-blue-50/50">
+          <div class="flex flex-col items-center justify-center space-y-4">
+            <div class="text-blue-500">
+                <i class="fas fa-cloud-upload-alt fa-3x"></i>
+            </div>
+            <p class="text-slate-500 font-medium">
+                <label for="image-input" class="text-blue-600 font-semibold cursor-pointer hover:underline">Click to upload</label> or drag and drop an image
+            </p>
+            <p class="text-xs text-slate-400">Supports: JPG, PNG, BMP, WEBP</p>
+            <input type="file" id="image-input" accept="image/*" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+          </div>
+      </div>
+      
+      <div id="ocr-progress" class="hidden max-w-3xl mx-auto mt-8 text-center">
+        <div class="w-full bg-slate-200 rounded-full h-2.5">
+          <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+        <p id="progress-text" class="mt-3 text-sm font-medium text-slate-600"></p>
+      </div>
+
+      <div id="result-section" class="hidden max-w-3xl mx-auto mt-8 text-left">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-semibold text-slate-800">Extracted Text:</h3>
+            <div class="flex items-center space-x-3">
+              <button id="copy-btn" title="Copy Text" class="relative w-11 h-11 text-lg flex items-center justify-center font-semibold text-white bg-blue-600 rounded-full hover:bg-blue-700 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                  <i class="fas fa-copy"></i>
+              </button>
+              <button id="clear-btn" title="Clear" class="relative w-11 h-11 text-lg flex items-center justify-center font-semibold text-slate-600 bg-slate-200 rounded-full hover:bg-slate-300 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-300">
+                  <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+          <div id="result-container" class="bg-white rounded-lg border border-slate-200 p-4 whitespace-pre-wrap text-slate-700 text-sm md:text-base max-h-[40vh] overflow-y-auto font-mono"></div>
+      </div>
+    </section>
+
+    <hr class="border-slate-200 my-20">
+
+    <section id="features" class="mb-24">
+      <h3 class="text-3xl font-bold text-slate-900 mb-12 text-center">Best Features</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl shadow-sm p-8 text-center border border-slate-100">
+          <div class="inline-block bg-blue-100 text-blue-600 rounded-full p-4 mb-5"><i class="fas fa-rocket fa-2x"></i></div>
+          <h4 class="text-xl font-semibold mb-2 text-slate-800">Fast & Accurate</h4>
+          <p class="text-slate-500">Leverages the powerful Tesseract.js engine for high-accuracy text recognition directly in your browser.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-8 text-center border border-slate-100">
+          <div class="inline-block bg-green-100 text-green-600 rounded-full p-4 mb-5"><i class="fas fa-shield-alt fa-2x"></i></div>
+          <h4 class="text-xl font-semibold mb-2 text-slate-800">Privacy Guaranteed</h4>
+          <p class="text-slate-500">Your images are processed on your device and are never sent to or stored on our servers. Your data stays private.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-sm p-8 text-center border border-slate-100">
+          <div class="inline-block bg-purple-100 text-purple-600 rounded-full p-4 mb-5"><i class="fas fa-puzzle-piece fa-2x"></i></div>
+          <h4 class="text-xl font-semibold mb-2 text-slate-800">Simple Interface</h4>
+          <p class="text-slate-500">A clean, intuitive, and responsive interface with drag-and-drop support makes text extraction effortless.</p>
+        </div>
+      </div>
+    </section>
+    
+    <hr class="border-slate-200 my-20">
+
+    <section id="how-it-works" class="mb-24">
+       <h3 class="text-3xl font-bold text-slate-900 mb-12 text-center">How It Works in 3 Easy Steps</h3>
+        <div class="relative max-w-4xl mx-auto">
+            <div class="hidden md:block absolute top-5 left-0 w-full border-t-2 border-dashed border-slate-300"></div>
+            <div class="relative flex flex-col md:flex-row justify-between space-y-8 md:space-y-0">
+                <div class="text-center flex-1"><div class="relative z-10 mx-auto w-12 h-12 flex items-center justify-center bg-blue-600 text-white font-bold rounded-full text-lg mb-3">1</div><h4 class="font-semibold text-lg mb-1 text-slate-800">Upload Image</h4><p class="text-slate-500 px-4">Drag and drop or select an image file from your device.</p></div>
+                <div class="text-center flex-1"><div class="relative z-10 mx-auto w-12 h-12 flex items-center justify-center bg-blue-600 text-white font-bold rounded-full text-lg mb-3">2</div><h4 class="font-semibold text-lg mb-1 text-slate-800">Process Text</h4><p class="text-slate-500 px-4">Our tool's OCR engine scans and processes the image locally.</p></div>
+                <div class="text-center flex-1"><div class="relative z-10 mx-auto w-12 h-12 flex items-center justify-center bg-blue-600 text-white font-bold rounded-full text-lg mb-3">3</div><h4 class="font-semibold text-lg mb-1 text-slate-800">Copy Result</h4><p class="text-slate-500 px-4">View, copy, and use your extracted text in seconds.</p></div>
+            </div>
+        </div>
+    </section>
+    
+    <hr class="border-slate-200 my-20">
+
+    <section id="contact" class="text-center">
+      <h3 class="text-3xl font-bold text-slate-900 mb-4">Join our Channel</h3>
+      <p class="max-w-xl mx-auto text-slate-600 mb-8">Get updates, share feedback, and connect with others on my official WhatsApp Channel.</p>
+      <a href="https://whatsapp.com/channel/0029VbAzazM2kNFp4p1qIZ2P" target="_blank" class="inline-flex items-center justify-center px-6 py-3 bg-green-500 text-white font-semibold rounded-lg shadow-md hover:bg-green-600 transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500">
+          <i class="fab fa-whatsapp mr-2"></i> Get More Tools
+      </a>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-20">
+    <div class="container mx-auto px-4 py-8 text-center">
+      <p class="text-sm text-slate-600">© FTGM HACKS OFFICIAL.</p>
+      <p class="text-xs text-slate-400 mt-1">Designed By Rana Faisal Ali</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // --- DOM Elements ---
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const imageInput = document.getElementById('image-input');
+        const uploadArea = document.getElementById('upload-area');
+        const ocrProgress = document.getElementById('ocr-progress');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const resultSection = document.getElementById('result-section');
+        const resultContainer = document.getElementById('result-container');
+        const copyBtn = document.getElementById('copy-btn');
+        const clearBtn = document.getElementById('clear-btn');
+
+        let worker = null;
+        
+        // --- Tesseract Worker Initialization ---
+        async function initializeWorker() {
+            if (!worker) {
+                worker = await Tesseract.createWorker('eng', 1, {
+                    logger: m => {
+                        if (m.status === 'recognizing text') {
+                            const progress = m.progress * 100;
+                            progressBar.style.width = `${progress}%`;
+                            progressText.textContent = `Recognizing Text... ${Math.round(progress)}%`;
+                        } else {
+                            const statusText = m.status.charAt(0).toUpperCase() + m.status.slice(1).replace(/_/g, ' ');
+                            progressText.textContent = `${statusText}...`;
+                        }
+                    },
+                });
+            }
+        }
+
+        // --- Event Listeners ---
+        menuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('border-blue-500', 'bg-blue-50/50'); });
+        uploadArea.addEventListener('dragleave', (e) => { e.preventDefault(); uploadArea.classList.remove('border-blue-500', 'bg-blue-50/50'); });
+        uploadArea.addEventListener('drop', (e) => { e.preventDefault(); uploadArea.classList.remove('border-blue-500', 'bg-blue-50/50'); const files = e.dataTransfer.files; if (files.length > 0) { imageInput.files = files; handleImage(files[0]); } });
+        imageInput.addEventListener('change', (e) => { if (e.target.files.length > 0) { handleImage(e.target.files[0]); } });
+        copyBtn.addEventListener('click', () => { copyResultText(); });
+        clearBtn.addEventListener('click', () => { imageInput.value = ''; resultContainer.textContent = ''; resultSection.classList.add('hidden'); ocrProgress.classList.add('hidden'); uploadArea.classList.remove('hidden'); });
+
+        // --- Image Handling ---
+        const handleImage = async (file) => {
+            if (!file || !file.type.startsWith('image/')) { alert('Please select a valid image file.'); return; }
+            uploadArea.classList.add('hidden');
+            resultSection.classList.add('hidden');
+            ocrProgress.classList.remove('hidden');
+            progressBar.style.width = '0%';
+
+            try {
+                await initializeWorker();
+                const { data: { text } } = await worker.recognize(file);
+                resultContainer.textContent = text.trim() || 'No text could be extracted from this image.';
+                resultSection.classList.remove('hidden');
+            } catch (error) {
+                console.error(error);
+                resultContainer.textContent = 'An error occurred during text extraction. Please try again.';
+                resultSection.classList.remove('hidden');
+            } finally {
+                ocrProgress.classList.add('hidden');
+            }
+        };
+        
+        // --- Universal Copy Function with Fallback ---
+        const copyResultText = () => {
+            const textToCopy = resultContainer.textContent;
+            if (!textToCopy) return;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => showCopyFeedback(true), () => fallbackCopyText(textToCopy));
+            } else {
+                fallbackCopyText(textToCopy);
+            }
+        };
+
+        const fallbackCopyText = (text) => {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.opacity = '0';
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            try {
+                const successful = document.execCommand('copy');
+                showCopyFeedback(successful);
+            } catch (err) {
+                showCopyFeedback(false);
+            }
+            document.body.removeChild(textArea);
+        };
+
+        const showCopyFeedback = (success) => {
+            const originalIcon = copyBtn.innerHTML;
+            const originalClasses = copyBtn.className;
+
+            copyBtn.innerHTML = success ? '<i class="fas fa-check"></i>' : '<i class="fas fa-times"></i>';
+            copyBtn.className = `w-11 h-11 text-lg flex items-center justify-center font-semibold text-white rounded-full transition-all focus:outline-none ${success ? 'bg-green-500' : 'bg-red-500'}`;
+            
+            setTimeout(() => {
+                copyBtn.innerHTML = originalIcon;
+                copyBtn.className = originalClasses;
+            }, 2000);
+        };
+
+        initializeWorker();
+    });
+  </script>
+</body>
+</html>
