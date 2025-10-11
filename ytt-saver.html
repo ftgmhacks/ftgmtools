@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FTGM Thumbnail Saver</title>
+    <meta name="title" content="⚡⫷ FTGM Thumbnail Saver ⫸⚡ - High-Quality YouTube Downloader">
+    <meta name="description" content="Download high-quality YouTube thumbnails instantly with the FTGM Tech Cyber Toolkit. Free, secure, and unlimited. Join our WhatsApp channel for updates!">
+    <link rel="icon" href="https://fak-h.jokerkeep057.workers.dev/pOxNw"> 
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://[YOUR_FTGM_DOMAIN].pages.dev/"> 
+    <meta property="og:title" content="⚡⫷ FTGM Thumbnail Saver ⫸⚡">
+    <meta property="og:description" content="⚡ Free • Secure • Unlimited ⚡ Download any YouTube thumbnail in max quality instantly.">
+    <meta property="og:image" content="https://fak-h.jokerkeep057.workers.dev/pOxNw"> 
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://[YOUR_FTGM_DOMAIN].pages.dev/"> 
+    <meta property="twitter:title" content="⚡⫷ FTGM Thumbnail Saver ⫸⚡">
+    <meta property="twitter:description" content="⚡ Free • Secure • Unlimited ⚡ Download any YouTube thumbnail in max quality instantly.">
+    <meta property="twitter:image" content="https://fak-h.jokerkeep057.workers.dev/pOxNw"> 
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* Base Background (Subtle Gradient for depth) */
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        /* Main Container for the Frosted Glass Effect */
+        .card {
+            /* Glassmorphism/Transparent Effect */
+            background: rgba(255, 255, 255, 0.1); /* Semi-transparent white */
+            backdrop-filter: blur(10px); /* The frosted effect */
+            -webkit-backdrop-filter: blur(10px); /* Safari support */
+            border-radius: 25px; /* Large Round Corners */
+            border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle border for definition */
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2); /* Deep professional shadow */
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .card:hover {
+            transform: scale(1.01); /* Subtle hover animation */
+        }
+        
+        .main-container {
+            max-width: 600px;
+            width: 100%;
+        }
+
+        /* Professional Gradient Button */
+        .btn-gradient {
+            background-image: linear-gradient(45deg, #4CAF50 0%, #8BC34A 100%); /* A professional green gradient */
+            border: none;
+            color: white;
+            border-radius: 15px; /* Rounded button corners */
+            font-weight: 600;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        .btn-gradient:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(76, 175, 80, 0.6);
+            filter: brightness(1.1);
+        }
+        
+        /* Input & Text Styling */
+        .form-control {
+            background: rgba(255, 255, 255, 0.8); /* Slightly less transparent input */
+            border-radius: 15px 0 0 15px; /* Rounded input corners */
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #333;
+        }
+        .input-group-text {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px 0 0 15px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        .text-muted, .text-reset {
+            color: rgba(255, 255, 255, 0.8) !important; /* Lighter text for dark background */
+        }
+        a.text-reset:hover {
+            color: #4CAF50 !important;
+        }
+
+        /* Custom Heading Style for "Regishes Font" Professional look */
+        .main-heading {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; /* Professional, readable font stack */
+            font-size: 2rem;
+            font-weight: 800; /* Extra bold */
+            color: #ffffff; /* White text for contrast */
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5); /* Subtle text shadow for depth */
+        }
+
+        /* Results & Preview Styles */
+        #results-container {
+            display: none;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            animation: fadeIn 0.8s forwards;
+            background: rgba(255, 255, 255, 0.05); /* Very slight tint for results */
+            padding: 15px;
+            border-radius: 20px;
+        }
+        @keyframes fadeIn {
+            from { transform: translateY(10px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        #preview-image {
+            border-radius: 15px; /* Rounded preview image */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+            border: 5px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease;
+        }
+        #preview-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* Download Links List */
+        .list-group-item {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            color: #ffffff;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .list-group-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        .list-group-item strong {
+            color: #ffffff;
+        }
+        .list-group-item small {
+            color: rgba(255, 255, 255, 0.7) !important;
+        }
+        .badge {
+            background-image: linear-gradient(45deg, #00B4DB 0%, #0083B0 100%) !important;
+            border-radius: 50rem !important;
+            padding: 0.5rem 0.75rem !important;
+        }
+    </style>
+</head>
+<body>
+
+    <main class="container main-container">
+        <div class="card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h1 class="main-heading mb-2">FTGM Thumbnail Saver</h1>
+                <p class="text-muted">High-quality downloads. Free, Secure, Unlimited.</p>
+            </div>
+
+            <form id="search-form" class="mb-4">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text border-end-0"><i class="bi bi-youtube text-danger"></i></span>
+                    <input type="url" id="yt-url" class="form-control form-control-lg border-start-0" placeholder="Paste YouTube link here..." required>
+                    <button class="btn btn-gradient btn-lg fw-semibold rounded-end-4" type="submit" id="fetch-btn">
+                        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
+                        <i class="bi bi-search me-1"></i>Go
+                    </button>
+                </div>
+            </form>
+
+            <div id="results-container">
+                <h4 class="text-white fw-bold mb-3 text-center">Thumbnail Preview & Downloads</h4>
+                <div class="text-center mb-4">
+                    <img id="preview-image" src="" alt="Thumbnail Preview" class="img-fluid">
+                </div>
+                <div id="download-links" class="list-group"></div>
+            </div>
+
+            <div id="alert-container"></div>
+            
+        </div>
+        <footer class="text-center text-body-secondary mt-4">
+            DEVELOPED BY <a href="https://whatsapp.com/channel/0029VbAzazM2kNFp4p1qIZ2P" target="_blank" class="text-reset"> FTGM HACKS ©</a>
+        </footer>
+    </main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // DOM Elements
+        const searchForm = document.getElementById('search-form');
+        const urlInput = document.getElementById('yt-url');
+        const fetchBtn = document.getElementById('fetch-btn');
+        const resultsContainer = document.getElementById('results-container');
+        const previewImage = document.getElementById('preview-image');
+        const downloadLinksContainer = document.getElementById('download-links');
+        const alertContainer = document.getElementById('alert-container');
+
+        // The URL of your new, single thumbnail API worker
+        // ! IMPORTANT: You need to replace this API URL with your own FTGM API URL if you have one.
+        const API_URL = 'https://yt-thumbnail-dl.f-a-k.workers.dev/'; 
+
+        // --- Main Fetch Logic ---
+        searchForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const youtubeUrl = urlInput.value.trim();
+            if (!youtubeUrl) return;
+
+            setLoading(true);
+            hideAlert();
+            resultsContainer.style.opacity = '0';
+            resultsContainer.style.display = 'none';
+
+            try {
+                const response = await fetch(`${API_URL}?url=${encodeURIComponent(youtubeUrl)}`);
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.error || 'Could not fetch thumbnails. Check the URL format.');
+                }
+                
+                displayResults(data);
+
+            } catch (error) {
+                showAlert(error.message, 'danger');
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        // --- UI Helper Functions ---
+        function displayResults(data) {
+            if (data.thumbnails && data.thumbnails.length > 0) {
+                previewImage.src = data.thumbnails[0].url;
+            }
+
+            downloadLinksContainer.innerHTML = '';
+            data.thumbnails.forEach(thumb => {
+                const link = document.createElement('a');
+                link.href = thumb.url;
+                link.className = 'list-group-item list-group-item-action d-flex justify-content-between align-items-center';
+                link.setAttribute('download', `${thumb.quality}_FTGM_Thumb.jpg`); // Custom professional filename
+
+                const textDiv = document.createElement('div');
+                const qualityText = document.createElement('strong');
+                qualityText.className = 'mb-1';
+                qualityText.textContent = thumb.quality;
+                const resolutionText = document.createElement('small');
+                resolutionText.className = 'text-muted';
+                resolutionText.textContent = `Resolution: ${thumb.resolution}`;
+                textDiv.appendChild(qualityText);
+                textDiv.appendChild(document.createElement('br'));
+                textDiv.appendChild(resolutionText);
+                
+                const icon = document.createElement('span');
+                icon.className = 'badge bg-primary rounded-pill p-2';
+                icon.innerHTML = '<i class="bi bi-download"></i>';
+
+                link.appendChild(textDiv);
+                link.appendChild(icon);
+                downloadLinksContainer.appendChild(link);
+            });
+
+            // Show results container with fade-in animation
+            resultsContainer.style.display = 'block';
+            setTimeout(() => { resultsContainer.style.opacity = '1'; }, 10);
+        }
+
+        function setLoading(isLoading) {
+            const spinner = fetchBtn.querySelector('.spinner-border');
+            const icon = fetchBtn.querySelector('.bi-search');
+            fetchBtn.disabled = isLoading;
+            spinner.classList.toggle('d-none', !isLoading);
+            if (icon) icon.style.display = isLoading ? 'none' : 'inline-block';
+            fetchBtn.innerHTML = isLoading ? '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Loading...' : '<i class="bi bi-search me-1"></i> Fetch';
+        }
+
+        function showAlert(message, type = 'danger') {
+            // Updated alert style to match the transparent theme
+            alertContainer.innerHTML = `<div class="alert alert-${type} alert-dismissible fade show mt-3" role="alert" style="background: rgba(255, 0, 0, 0.15); border: 1px solid rgba(255, 0, 0, 0.3); color: #ffffff;">
+                                            <strong class="text-white">Error:</strong> ${message}
+                                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" style="filter: invert(1);"></button>
+                                        </div>`;
+        }
+        
+        function hideAlert() {
+            alertContainer.innerHTML = '';
+        }
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
