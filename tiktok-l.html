@@ -1,0 +1,197 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TikTok Data Console | Study</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --tt-pink: #fe2c55;
+    --tt-cyan: #25f4ee;
+    --dark-bg: #0f1115;
+    --card-bg: #1a1d23;
+    --text-dim: #94a3b8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background: var(--dark-bg); color: white; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+
+/* --- Admin Dashboard --- */
+#admin-panel {
+    background: var(--card-bg); padding: 30px; border-radius: 20px;
+    width: 100%; max-width: 600px; border: 1px solid #2d333f;
+}
+
+.data-table {
+    width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px;
+}
+.data-table th { text-align: left; color: var(--text-dim); padding: 10px; border-bottom: 1px solid #2d333f; }
+.data-table td { padding: 12px 10px; border-bottom: 1px solid #2d333f; color: var(--tt-cyan); }
+
+/* --- User Landing Page --- */
+#user-landing {
+    background: white; color: #121212; padding: 35px;
+    border-radius: 24px; width: 100%; max-width: 400px;
+    display: none; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+.input-box {
+    text-align: left; margin-bottom: 15px;
+}
+label { font-size: 11px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.5px; }
+input {
+    width: 100%; padding: 14px; border-radius: 12px; border: 1px solid #e2e8f0;
+    margin-top: 5px; font-size: 15px; outline: none; transition: 0.2s;
+}
+input:focus { border-color: var(--tt-pink); }
+
+.btn-main {
+    width: 100%; padding: 16px; border-radius: 12px; border: none;
+    background: #000; color: white; font-weight: 700; cursor: pointer;
+}
+
+/* --- Success Animation --- */
+#success-overlay {
+    display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: white; border-radius: 24px; flex-direction: column;
+    justify-content: center; align-items: center; z-index: 10;
+}
+.checkmark {
+    width: 80px; height: 80px; border-radius: 50%; display: block;
+    stroke-width: 2; stroke: #4bb543; stroke-miterlimit: 10;
+    box-shadow: inset 0px 0px 0px #4bb543; animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+}
+@keyframes fill { 100% { box-shadow: inset 0px 0px 0px 40px #4bb543; } }
+@keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+
+.progress-bar {
+    width: 80%; height: 6px; background: #eee; border-radius: 10px; margin-top: 20px; overflow: hidden;
+}
+.progress-fill { width: 0%; height: 100%; background: var(--tt-pink); transition: width 2s linear; }
+
+</style>
+</head>
+<body>
+
+<div id="admin-panel">
+    <h2 style="color: var(--tt-pink); margin-bottom: 5px;">Study Console</h2>
+    <p style="color: var(--text-dim); font-size: 13px; margin-bottom: 20px;">Tracking submitted data in real-time.</p>
+    
+    <button onclick="copyStudyLink()" class="btn-main" style="background: var(--tt-pink); margin-bottom: 20px;">Copy Target Link</button>
+
+    <div style="background: #000; border-radius: 15px; padding: 10px; overflow-x: auto;">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Nick Name</th>
+                    <th>Real Name</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="data-rows">
+                </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="user-landing">
+    <div id="success-overlay">
+        <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+            <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+            <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" stroke="white" stroke-width="4"/>
+        </svg>
+        <h3 style="margin-top: 15px;">Success!</h3>
+        <p style="font-size: 13px; color: #666;">Verification Complete. Processing Boost.</p>
+    </div>
+
+    <img src="https://i.ibb.co/NdB47GyN/images-2.jpg" width="60" style="border-radius: 15px; margin-bottom: 15px;">
+    <h2 style="margin-bottom: 5px;">Follower Injector</h2>
+    <p style="color: #64748b; font-size: 14px; margin-bottom: 25px;">Provide account details for profile matching.</p>
+
+    <div class="input-box">
+        <label>TikTok Username</label>
+        <input type="text" id="in-user" placeholder="@username">
+    </div>
+    <div class="input-box">
+        <label>Account Nickname</label>
+        <input type="text" id="in-nick" placeholder="e.g. King T">
+    </div>
+    <div class="input-box">
+        <label>Real Name</label>
+        <input type="text" id="in-real" placeholder="Full name">
+    </div>
+
+    <div class="progress-bar" id="p-bar" style="display:none; width: 100%; margin-bottom: 15px;">
+        <div class="progress-fill" id="p-fill"></div>
+    </div>
+
+    <button class="btn-main" id="subBtn" onclick="submitData()">Start Verification</button>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+// ROUTER
+if(params.has('id')) {
+    document.getElementById('admin-panel').style.display = 'none';
+    document.getElementById('user-landing').style.display = 'block';
+    document.body.style.background = '#f1f5f9';
+}
+
+// ADMIN: COPY LINK
+function copyStudyLink() {
+    const link = window.location.origin + window.location.pathname + "?id=session_" + Math.floor(Math.random()*1000);
+    navigator.clipboard.writeText(link);
+    alert("Link Copied! Open it in a new tab.");
+}
+
+// USER: SUBMIT & ANIMATE
+function submitData() {
+    const user = document.getElementById('in-user').value;
+    const nick = document.getElementById('in-nick').value;
+    const real = document.getElementById('in-real').value;
+
+    if(!user || !nick || !real) return alert("Fill all fields");
+
+    // Start Progress
+    const btn = document.getElementById('subBtn');
+    const bar = document.getElementById('p-bar');
+    const fill = document.getElementById('p-fill');
+    
+    btn.style.display = 'none';
+    bar.style.display = 'block';
+    setTimeout(() => fill.style.width = "100%", 100);
+
+    // Save Data
+    const history = JSON.parse(localStorage.getItem('tt_data') || '[]');
+    history.push({ user, nick, real, time: new Date().toLocaleTimeString() });
+    localStorage.setItem('tt_data', JSON.stringify(history));
+
+    // Show Success Animation after 2.5 seconds
+    setTimeout(() => {
+        document.getElementById('success-overlay').style.display = 'flex';
+    }, 2500);
+}
+
+// ADMIN: DATA VIEWER
+if(!params.has('id')) {
+    setInterval(() => {
+        const data = JSON.parse(localStorage.getItem('tt_data') || '[]');
+        const table = document.getElementById('data-rows');
+        if(data.length > 0) {
+            table.innerHTML = data.reverse().map(item => `
+                <tr>
+                    <td>${item.user}</td>
+                    <td>${item.nick}</td>
+                    <td>${item.real}</td>
+                    <td style="color:#666">${item.time}</td>
+                </tr>
+            `).join('');
+        }
+    }, 2000);
+}
+</script>
+</body>
+</html>
