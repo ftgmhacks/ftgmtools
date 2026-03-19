@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FTGM YouTube Stalker | Professional Tool</title>
+    <title>FTGM YouTube Stalker | Professional</title>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --primary: #ff4b2b; /* Bright Red */
-            --secondary: #ffb412; /* Golden Yellow */
+            --primary: #ff4b2b;
+            --secondary: #ffb412;
             --bg-dark: #050505;
             --glass: rgba(255, 255, 255, 0.05);
             --border: rgba(255, 255, 255, 0.1);
@@ -27,29 +27,24 @@
             justify-content: center;
             align-items: center;
             background: radial-gradient(circle at center, #2b0000 0%, #000 100%);
-            overflow-x: hidden;
             padding: 20px;
         }
 
-        /* Container Design */
         .stalker-card {
             width: 100%;
             max-width: 500px;
             background: var(--glass);
             backdrop-filter: blur(25px);
-            -webkit-backdrop-filter: blur(25px);
             border: 1px solid var(--border);
             border-radius: 25px;
-            padding: 40px 25px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 75, 43, 0.15);
+            padding: 35px 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
             text-align: center;
-            position: relative;
         }
 
         h1 {
             font-family: 'Archivo Black', sans-serif;
-            font-size: 2rem;
-            letter-spacing: 1px;
+            font-size: 1.8rem;
             background: linear-gradient(to right, var(--primary), var(--secondary));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -57,104 +52,78 @@
         }
 
         .tagline {
-            font-size: 0.7rem;
+            font-size: 0.65rem;
             color: var(--secondary);
-            letter-spacing: 4px;
-            margin-bottom: 30px;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
             text-transform: uppercase;
-            opacity: 0.8;
         }
 
-        /* Search Input Area */
-        .search-container {
-            position: relative;
-            margin-bottom: 25px;
+        .search-area {
+            display: flex;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--primary);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 20px;
         }
 
         input {
-            width: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            border: 1px solid var(--primary);
-            padding: 15px 20px;
-            border-radius: 12px;
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px;
             color: #fff;
             font-family: 'Orbitron', sans-serif;
-            font-size: 0.9rem;
             outline: none;
-            transition: 0.3s;
-        }
-
-        input:focus {
-            box-shadow: 0 0 15px rgba(255, 75, 43, 0.4);
-            border-color: var(--secondary);
         }
 
         .btn-stalk {
-            width: 100%;
-            margin-top: 10px;
-            padding: 15px;
             background: linear-gradient(45deg, var(--primary), var(--secondary));
             border: none;
-            border-radius: 12px;
+            padding: 10px 20px;
+            border-radius: 8px;
             color: #fff;
-            font-weight: 700;
-            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
             cursor: pointer;
-            transition: 0.3s;
-            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
         }
 
-        .btn-stalk:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(255, 75, 43, 0.4);
-        }
-
-        /* Results Display */
+        /* Result Section */
         #result-box {
             display: none;
-            margin-top: 30px;
             text-align: left;
-            animation: fadeInUp 0.5s ease;
+            background: rgba(255,255,255,0.03);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            animation: fadeInUp 0.4s ease;
         }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
         .profile-img {
-            width: 90px;
-            height: 90px;
+            width: 80px;
+            height: 80px;
             border-radius: 50%;
-            border: 3px solid var(--secondary);
-            margin: 0 auto 15px;
-            display: block;
-            object-fit: cover;
-            box-shadow: 0 0 15px var(--primary);
+            border: 2px solid var(--secondary);
+            margin-bottom: 15px;
         }
 
-        .data-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-top: 20px;
+        .stat-line {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            margin: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 4px;
         }
 
-        .data-item {
-            background: rgba(255, 255, 255, 0.05);
-            padding: 12px;
-            border-radius: 10px;
-            border-bottom: 2px solid var(--primary);
-        }
+        .stat-line span { color: var(--secondary); font-weight: bold; }
 
-        .data-item small { font-size: 0.6rem; color: var(--secondary); display: block; margin-bottom: 4px; }
-        .data-item span { font-size: 0.85rem; font-weight: bold; }
-
-        /* Loader */
         .loader {
             display: none;
-            width: 40px;
-            height: 40px;
+            width: 30px; height: 30px;
             border: 3px solid rgba(255,255,255,0.1);
             border-top: 3px solid var(--primary);
             border-radius: 50%;
@@ -163,106 +132,84 @@
         }
         @keyframes spin { 100% { transform: rotate(360deg); } }
 
-        /* Footer */
-        footer {
-            margin-top: 35px;
-            padding-top: 20px;
-            border-top: 1px solid var(--border);
-            font-size: 0.7rem;
-        }
-
-        .dev-name { color: #888; margin-bottom: 12px; }
-        .dev-name strong { color: #fff; }
-
-        .social-links a {
-            color: #fff;
-            font-size: 1.3rem;
-            margin: 0 10px;
-            transition: 0.3s;
-        }
-
-        .social-links a:hover { color: var(--secondary); transform: scale(1.2); }
-
+        footer { margin-top: 30px; font-size: 0.7rem; border-top: 1px solid var(--border); padding-top: 15px; }
+        .socials a { color: #fff; margin: 0 10px; font-size: 1.2rem; }
     </style>
 </head>
 <body>
 
-    <div class="stalker-card">
-        <h1>YT STALKER</h1>
-        <p class="tagline">FTGM HACKS EDITION</p>
+<div class="stalker-card">
+    <h1>FTGM YT STALKER</h1>
+    <p class="tagline">Nexus Intelligence Unit</p>
 
-        <div class="search-container">
-            <input type="text" id="ytUser" placeholder="Enter Username (e.g. ftgmtech)">
-            <button class="btn-stalk" onclick="fetchData()">Initialize Stalk</button>
-        </div>
-
-        <div id="loading" class="loader"></div>
-
-        <div id="result-box">
-            <img id="avatar" src="" class="profile-img">
-            <h3 id="channelName" style="text-align:center; color:var(--secondary); margin-bottom:20px;"></h3>
-            
-            <div class="data-grid">
-                <div class="data-item"><small>SUBSCRIBERS</small><span id="subs"></span></div>
-                <div class="data-item"><small>TOTAL VIDEOS</small><span id="videos"></span></div>
-                <div class="data-item"><small>TOTAL VIEWS</small><span id="views"></span></div>
-                <div class="data-item"><small>JOINED ON</small><span id="joined"></span></div>
-            </div>
-        </div>
-
-        <footer>
-            <p class="dev-name">Developed By: <strong>Rana Faisal Ali</strong></p>
-            <div class="social-links">
-                <a href="https://t.me/FTGMHACKS"><i class="fab fa-telegram"></i></a>
-                <a href="https://youtube.com/@ftgmtech"><i class="fab fa-youtube"></i></a>
-                <a href="https://ftgmtools.pages.dev"><i class="fas fa-globe"></i></a>
-                <a href="https://wa.me/+923104882921"><i class="fab fa-whatsapp"></i></a>
-            </div>
-        </footer>
+    <div class="search-area">
+        <input type="text" id="usernameInput" placeholder="Enter Channel Username...">
+        <button class="btn-stalk" onclick="startStalk()">STALK</button>
     </div>
 
-    <script>
-        async function fetchData() {
-            const user = document.getElementById('ytUser').value.trim();
-            const resultBox = document.getElementById('result-box');
-            const loader = document.getElementById('loading');
+    <div id="loader" class="loader"></div>
 
-            if (!user) {
-                alert("Please enter a username first!");
-                return;
-            }
+    <div id="result-box">
+        </div>
 
-            // UI State Reset
-            resultBox.style.display = 'none';
-            loader.style.display = 'block';
+    <footer>
+        <p style="margin-bottom:10px;">Developed By: <strong>Rana Faisal Ali</strong></p>
+        <div class="socials">
+            <a href="https://t.me/FTGMHACKS"><i class="fab fa-telegram"></i></a>
+            <a href="https://youtube.com/@ftgmtech"><i class="fab fa-youtube"></i></a>
+            <a href="https://ftgmtools.pages.dev"><i class="fas fa-globe"></i></a>
+        </div>
+    </footer>
+</div>
 
-            try {
-                // Your Vercel API Link
-                const response = await fetch(`https://api-hub-iota.vercel.app/api/yt?user=${user}`);
-                const json = await response.json();
+<script>
+async function startStalk() {
+    const user = document.getElementById('usernameInput').value.trim();
+    const resultBox = document.getElementById('result-box');
+    const loader = document.getElementById('loader');
 
-                if (json.status === "success") {
-                    // API result extraction (Checking for nested 'result' object)
-                    const info = json.result.result || json.result;
+    if(!user) return alert("Username likhen!");
 
-                    document.getElementById('avatar').src = info.avatar || 'https://via.placeholder.com/100';
-                    document.getElementById('channelName').innerText = info.channelName || 'Private Channel';
-                    document.getElementById('subs').innerText = info.subscriberCount || 'Hidden';
-                    document.getElementById('videos').innerText = info.videoCount || '0';
-                    document.getElementById('views').innerText = info.viewCount || '0';
-                    document.getElementById('joined').innerText = info.createdAt || 'Unknown';
+    resultBox.style.display = 'none';
+    loader.style.display = 'block';
 
-                    loader.style.display = 'none';
-                    resultBox.style.display = 'block';
-                } else {
-                    throw new Error("Channel not found");
-                }
-            } catch (error) {
-                loader.style.display = 'none';
-                alert("Error fetching data! Ensure you are browsing from https://ftgmtools.pages.dev/yt-stalker because of Origin Lock.");
-                console.error(error);
-            }
+    try {
+        const response = await fetch(`https://api-hub-iota.vercel.app/api/yt?user=${user}`);
+        const json = await response.json();
+
+        // 100% FIXED MAPPING LOGIC
+        // Yeh line check karegi ke data kahan chhupa hua hai
+        const info = json.result?.data || json.result?.result || json.result || json;
+
+        if (info) {
+            resultBox.innerHTML = `
+                <div style="display:flex; align-items:center; gap:15px; margin-bottom:15px;">
+                    <img src="${info.avatar || info.profilePicture || 'https://via.placeholder.com/100'}" class="profile-img" style="margin:0;">
+                    <div>
+                        <h3 style="color:var(--secondary); font-size:1rem;">${info.channelName || info.title || 'Channel Found'}</h3>
+                        <small style="color:#888;">${info.handle || info.username || '@'+user}</small>
+                    </div>
+                </div>
+                <div class="stat-line">Subscribers: <span>${info.subscriberCount || info.subscribers || 'Hidden'}</span></div>
+                <div class="stat-line">Total Videos: <span>${info.videoCount || info.videos || '0'}</span></div>
+                <div class="stat-line">Total Views: <span>${info.viewCount || info.views || '0'}</span></div>
+                <div class="stat-line">Country: <span>${info.country || 'N/A'}</span></div>
+                <p style="font-size:0.7rem; margin-top:10px; color:#aaa; line-height:1.4;">
+                    ${info.description ? info.description.substring(0, 120) + '...' : 'No description available.'}
+                </p>
+            `;
+            resultBox.style.display = 'block';
+        } else {
+            alert("Channel data empty hai! API structure check karein.");
         }
-    </script>
+    } catch (err) {
+        console.error(err);
+        alert("Connection Error! Sirf apni domain ftgmtools.pages.dev par hi check karein.");
+    } finally {
+        loader.style.display = 'none';
+    }
+}
+</script>
+
 </body>
 </html>
