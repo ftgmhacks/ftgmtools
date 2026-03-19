@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTGM YouTube Stalker | Advanced Tool</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Archivo+Black&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #ff4b2b;
+            --secondary: #ffb412;
+            --bg-dark: #080808;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #200 0%, #000 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 550px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            padding: 40px 25px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 75, 43, 0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Archivo Black', sans-serif;
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 75, 43, 0.3);
+        }
+
+        .subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        .search-area {
+            display: flex;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 5px;
+            border-radius: 12px;
+            border: 1px solid var(--primary);
+            margin-bottom: 25px;
+        }
+
+        input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 15px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        button {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 15px var(--primary);
+        }
+
+        /* Result Card */
+        #result {
+            display: none;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+            border-left: 4px solid var(--primary);
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .channel-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .channel-header img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 2px solid var(--secondary);
+            padding: 2px;
+        }
+
+        .stat-item {
+            margin: 10px 0;
+            font-size: 0.85rem;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 5px;
+        }
+
+        .stat-item span { color: var(--secondary); }
+
+        /* Loader */
+        .loader {
+            display: none;
+            width: 30px;
+            height: 30px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        footer {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            border-top: 1px solid var(--border);
+            padding-top: 20px;
+        }
+
+        .credits { color: #888; margin-bottom: 10px; }
+        .credits strong { color: #fff; }
+
+        .social-icons a {
+            color: #fff;
+            margin: 0 8px;
+            font-size: 1.2rem;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover { color: var(--secondary); }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>FTGM <span style="color: #fff;">STALKER</span></h1>
+        <p class="subtitle">Nexus Intelligence Unit</p>
+
+        <div class="search-area">
+            <input type="text" id="userInput" placeholder="YouTube Username...">
+            <button onclick="stalkChannel()">STALK</button>
+        </div>
+
+        <div id="loader" class="loader"></div>
+
+        <div id="result">
+            </div>
+
+        <footer>
+            <p class="credits">Developed By: <strong>Rana Faisal Ali</strong></p>
+            <div class="social-icons">
+                <a href="https://t.me/FTGMHACKS"><i class="fab fa-telegram"></i></a>
+                <a href="https://youtube.com/@ftgmtech"><i class="fab fa-youtube"></i></a>
+                <a href="https://wa.me/+923104882921?text=Hi+FTGM"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://ftgmtools.pages.dev"><i class="fas fa-globe"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        async function stalkChannel() {
+            const user = document.getElementById('userInput').value.trim();
+            const resultDiv = document.getElementById('result');
+            const loader = document.getElementById('loader');
+
+            if (!user) {
+                alert("Pehlay username likhen!");
+                return;
+            }
+
+            // UI Reset
+            resultDiv.style.display = 'none';
+            loader.style.display = 'block';
+
+            try {
+                // Aapki Vercel API
+                const url = `https://api-hub-iota.vercel.app/api/yt?user=${user}`;
+                const response = await fetch(url);
+                const json = await response.json();
+
+                if (json.status === "success") {
+                    const data = json.result.data || json.result; // Handling structure variation
+
+                    resultDiv.innerHTML = `
+                        <div class="channel-header">
+                            <img src="${data.avatar || 'https://via.placeholder.com/100'}" alt="Avatar">
+                            <div>
+                                <h3 style="color:var(--secondary)">${data.channelName || 'No Name'}</h3>
+                                <small style="color:#aaa">${data.handle || '@' + user}</small>
+                            </div>
+                        </div>
+                        <div class="stat-item">Subscribers: <span>${data.subscriberCount || 'Private'}</span></div>
+                        <div class="stat-item">Total Videos: <span>${data.videoCount || '0'}</span></div>
+                        <div class="stat-item">Total Views: <span>${data.viewCount || '0'}</span></div>
+                        <div class="stat-item">Created At: <span>${data.createdAt || 'N/A'}</span></div>
+                        <p style="font-size:0.75rem; margin-top:10px; color:#ccc; line-height:1.4;">
+                            ${data.description ? data.description.substring(0, 150) + '...' : 'No description.'}
+                        </p>
+                    `;
+                    resultDiv.style.display = 'block';
+                } else {
+                    alert("Channel nahi mila ya API mein masla hai.");
+                }
+            } catch (error) {
+                console.error(error);
+                alert("Error: Check console. (Yaad rahe Origin Lock sirf aapki domain par kaam karega)");
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
