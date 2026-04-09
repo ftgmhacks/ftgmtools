@@ -1,0 +1,1934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no" />
+  <title>FTGM Tools</title>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Nova+Square&family=Kanit&family=Baumans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/7hHz3CG9/FTGM-TOOLS.png">
+  <style>
+    :root {
+      --primary-color: #00ffff;
+      --secondary-color: #007BFF;
+      --accent-color: #5DBD83;
+      --dark-bg: #050510;
+      --card-bg: rgba(0, 0, 0, 0.3);
+    }
+    
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Kanit', sans-serif;
+      background: linear-gradient(135deg, #0a0a1a, #1a2a4a, #003366);
+      background-size: 400% 400%;
+      animation: bgFlow 15s ease infinite;
+      color: white;
+      overflow-x: hidden;
+      text-align: center;
+      position: relative;
+    }
+
+    @keyframes bgFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .wave-bg {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      overflow: hidden;
+      z-index: -2;
+    }
+    .wave {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 50% 50%, rgba(0,255,255,0.05), transparent 70%);
+      animation: waveMove 10s ease-in-out infinite alternate;
+      filter: blur(60px);
+    }
+    @keyframes waveMove {
+      0% { transform: translate(-20%, -10%) scale(1); }
+      100% { transform: translate(10%, 10%) scale(1.2); }
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .title {
+      font-family: 'Audiowide', cursive;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      position: relative;
+    }
+    .title span:nth-child(1) {
+      color: white;
+      text-shadow: 0 0 10px white, 0 0 20px white;
+    }
+    .title span:nth-child(2) {
+      color: var(--primary-color);
+      text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+    }
+    
+    .title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+      border-radius: 2px;
+    }
+    
+    .subtitle {
+      font-family: 'Nova Square', cursive;
+      color: #fff;
+      margin-bottom: 30px;
+      text-shadow: 0 0 5px rgba(0,255,255,0.5);
+      min-height: 1.5em;
+    }
+
+    /* Animation Span for Subtitle */
+    .letter {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: revealLetter 0.3s forwards;
+    }
+
+    @keyframes revealLetter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .search-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+      position: relative;
+    }
+    
+    /* Notifications Button Container */
+    .notifications-btn-container {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 25px;
+    }
+    
+    /* Notifications Button - Same as Search Bar */
+    #notification-poda {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .notification-white,
+    .notification-border,
+    .notification-darkBorderBg,
+    .notification-glow {
+      max-height: 40px;
+      max-width: 200px;
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      overflow: hidden;
+      z-index: -1;
+      border-radius: 12px;
+      filter: blur(3px);
+    }
+    
+    .notification-input {
+      background-color: #010201;
+      border: none;
+      width: 190px;
+      height: 35px;
+      border-radius: 10px;
+      color: white;
+      padding-inline: 45px 40px;
+      font-size: 14px;
+      font-family: 'Kanit', sans-serif;
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      align-items: center;
+    }
+    
+    .notification-input::placeholder {
+      color: #c0b9c0;
+    }
+    
+    #notification-main {
+      position: relative;
+    }
+    
+    
+    #notification-pink-mask {
+      pointer-events: none;
+      width: 20px;
+      height: 15px;
+      position: absolute;
+      background: #cf30aa;
+      top: 5px;
+      left: 5px;
+      filter: blur(20px);
+      opacity: 0.8;
+      transition: all 2s;
+    }
+    
+    #notification-poda:hover > #notification-pink-mask {
+      opacity: 0;
+    }
+    
+    .notification-white {
+      max-height: 36px;
+      max-width: 196px;
+      border-radius: 10px;
+      filter: blur(2px);
+    }
+    
+    .notification-white::before {
+      content: "";
+      z-index: -2;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(83deg);
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      filter: brightness(1.4);
+      background-image: conic-gradient(
+        rgba(0, 0, 0, 0) 0%,
+        #a099d8,
+        rgba(0, 0, 0, 0) 8%,
+        rgba(0, 0, 0, 0) 50%,
+        #dfa2da,
+        rgba(0, 0, 0, 0) 58%
+      );
+      transition: all 2s;
+    }
+    
+    .notification-border {
+      max-height: 34px;
+      max-width: 194px;
+      border-radius: 11px;
+      filter: blur(0.5px);
+    }
+    
+    .notification-border::before {
+      content: "";
+      z-index: -2;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(70deg);
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      filter: brightness(1.3);
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-image: conic-gradient(
+        #1c191c,
+        #402fb5 5%,
+        #1c191c 14%,
+        #1c191c 50%,
+        #cf30aa 60%,
+        #1c191c 64%
+      );
+      transition: all 2s;
+    }
+    
+    .notification-darkBorderBg {
+      max-height: 38px;
+      max-width: 198px;
+    }
+    
+    .notification-darkBorderBg::before {
+      content: "";
+      z-index: -2;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(82deg);
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-image: conic-gradient(
+        rgba(0, 0, 0, 0),
+        #18116a,
+        rgba(0, 0, 0, 0) 10%,
+        rgba(0, 0, 0, 0) 50%,
+        #6e1b60,
+        rgba(0, 0, 0, 0) 60%
+      );
+      transition: all 2s;
+    }
+    
+    #notification-poda:hover > .notification-darkBorderBg::before {
+      transform: translate(-50%, -50%) rotate(-98deg);
+    }
+    
+    #notification-poda:hover > .notification-glow::before {
+      transform: translate(-50%, -50%) rotate(-120deg);
+    }
+    
+    #notification-poda:hover > .notification-white::before {
+      transform: translate(-50%, -50%) rotate(-97deg);
+    }
+    
+    #notification-poda:hover > .notification-border::before {
+      transform: translate(-50%, -50%) rotate(-110deg);
+    }
+    
+    #notification-poda:focus-within > .notification-darkBorderBg::before {
+      transform: translate(-50%, -50%) rotate(442deg);
+      transition: all 4s;
+    }
+    
+    #notification-poda:focus-within > .notification-glow::before {
+      transform: translate(-50%, -50%) rotate(420deg);
+      transition: all 4s;
+    }
+    
+    #notification-poda:focus-within > .notification-white::before {
+      transform: translate(-50%, -50%) rotate(443deg);
+      transition: all 4s;
+    }
+    
+    #notification-poda:focus-within > .notification-border::before {
+      transform: translate(-50%, -50%) rotate(430deg);
+      transition: all 4s;
+    }
+    
+    .notification-glow {
+      overflow: hidden;
+      filter: blur(30px);
+      opacity: 0.4;
+      max-height: 60px;
+      max-width: 220px;
+    }
+    
+    .notification-glow:before {
+      content: "";
+      z-index: -2;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(60deg);
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-image: conic-gradient(
+        #000,
+        #402fb5 5%,
+        #000 38%,
+        #000 50%,
+        #cf30aa 60%,
+        #000 87%
+      );
+      transition: all 2s;
+    }
+    
+    #notification-bell-icon {
+      position: absolute;
+      left: 15px;
+      top: 8px;
+      z-index: 2;
+    }
+    
+    #notification-bell-icon svg {
+      width: 16px;
+      height: 16px;
+    }
+    
+    #notification-bell-icon path {
+      fill: rgb(0, 206, 62);
+    }
+    
+    .notification-arrow {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      color: white;
+      z-index: 2;
+    }
+    
+    /* Notification Badge */
+    .notification-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      background-color: #ff4757;
+      color: white;
+      border-radius: 50%;
+      width: 16px;
+      height: 16px;
+      font-size: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      z-index: 10;
+    }
+    
+    /* Notifications Panel */
+    .notifications-panel {
+      position: fixed;
+      top: 0;
+      right: -350px;
+      width: 300px;
+      height: 100%;
+      background: rgba(20, 25, 45, 0.95);
+      backdrop-filter: blur(15px);
+      border-left: 1px solid rgba(0, 255, 255, 0.2);
+      box-shadow: -5px 0 25px rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+      transition: right 0.3s ease;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow-y: auto;
+    }
+    
+    .notifications-panel.active {
+      right: 0;
+    }
+    
+    .notifications-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+    }
+    
+    .notifications-header h3 {
+      color: var(--primary-color);
+      font-family: 'Nova Square', cursive;
+      margin: 0;
+    }
+    
+    .close-notifications {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+    
+    .close-notifications:hover {
+      color: var(--primary-color);
+    }
+    
+    .notifications-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .notification-item {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 15px;
+      border: 1px solid rgba(0, 255, 255, 0.1);
+      transition: all 0.3s;
+    }
+    
+    .notification-item.unread {
+      background: rgba(0, 255, 255, 0.05);
+      border-color: rgba(0, 255, 255, 0.3);
+    }
+    
+    .notification-item:hover {
+      transform: translateX(-5px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .notification-title {
+      color: var(--primary-color);
+      font-weight: bold;
+      margin-bottom: 5px;
+      font-size: 0.95rem;
+    }
+    
+    .notification-message {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    
+    .notification-time {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.75rem;
+      text-align: right;
+    }
+    
+    .no-notifications {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.6);
+      font-style: italic;
+      padding: 20px 0;
+    }
+    
+    /* Search Bar Styles */
+    .white,
+    .border,
+    .darkBorderBg,
+    .glow {
+      max-height: 50px;
+      max-width: 250px;
+      height: 100%;
+      width: 100%;
+      position: absolute;
+      overflow: hidden;
+      z-index: -1;
+      border-radius: 12px;
+      filter: blur(3px);
+    }
+    
+    .input {
+      background-color: #010201;
+      border: none;
+      width: 240px;
+      height: 45px;
+      border-radius: 10px;
+      color: white;
+      padding-inline: 45px 20px;
+      font-size: 16px;
+    }
+    
+    #poda {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .input::placeholder {
+      color: #c0b9c0;
+    }
+
+    .input:focus {
+      outline: none;
+    }
+
+    #main:focus-within > #input-mask {
+      display: none;
+    }
+
+    #input-mask {
+      pointer-events: none;
+      width: 80px;
+      height: 18px;
+      position: absolute;
+      background: linear-gradient(90deg, transparent, black);
+      top: 14px;
+      left: 55px;
+    }
+    
+    #pink-mask {
+      pointer-events: none;
+      width: 25px;
+      height: 18px;
+      position: absolute;
+      background: #cf30aa;
+      top: 8px;
+      left: 5px;
+      filter: blur(20px);
+      opacity: 0.8;
+      transition: all 2s;
+    }
+    
+    #main:hover > #pink-mask {
+      opacity: 0;
+    }
+
+    .white {
+      max-height: 46px;
+      max-width: 246px;
+      border-radius: 10px;
+      filter: blur(2px);
+    }
+
+    .white::before {
+      content: "";
+      z-index: -2;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(83deg);
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      filter: brightness(1.4);
+      background-image: conic-gradient(
+        rgba(0, 0, 0, 0) 0%,
+        #a099d8,
+        rgba(0, 0, 0, 0) 8%,
+        rgba(0, 0, 0, 0) 50%,
+        #dfa2da,
+        rgba(0, 0, 0, 0) 58%
+      );
+      transition: all 2s;
+    }
+    
+    .border {
+      max-height: 44px;
+      max-width: 244px;
+      border-radius: 11px;
+      filter: blur(0.5px);
+    }
+    
+    .border::before {
+      content: "";
+      z-index: -2;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(70deg);
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      filter: brightness(1.3);
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-image: conic-gradient(
+        #1c191c,
+        #402fb5 5%,
+        #1c191c 14%,
+        #1c191c 50%,
+        #cf30aa 60%,
+        #1c191c 64%
+      );
+      transition: all 2s;
+    }
+    
+    .darkBorderBg {
+      max-height: 48px;
+      max-width: 248px;
+    }
+    
+    .darkBorderBg::before {
+      content: "";
+      z-index: -2;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(82deg);
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-image: conic-gradient(
+        rgba(0, 0, 0, 0),
+        #18116a,
+        rgba(0, 0, 0, 0) 10%,
+        rgba(0, 0, 0, 0) 50%,
+        #6e1b60,
+        rgba(0, 0, 0, 0) 60%
+      );
+      transition: all 2s;
+    }
+    
+    #poda:hover > .darkBorderBg::before {
+      transform: translate(-50%, -50%) rotate(-98deg);
+    }
+    
+    #poda:hover > .glow::before {
+      transform: translate(-50%, -50%) rotate(-120deg);
+    }
+    
+    #poda:hover > .white::before {
+      transform: translate(-50%, -50%) rotate(-97deg);
+    }
+    
+    #poda:hover > .border::before {
+      transform: translate(-50%, -50%) rotate(-110deg);
+    }
+
+    #poda:focus-within > .darkBorderBg::before {
+      transform: translate(-50%, -50%) rotate(442deg);
+      transition: all 4s;
+    }
+    
+    #poda:focus-within > .glow::before {
+      transform: translate(-50%, -50%) rotate(420deg);
+      transition: all 4s;
+    }
+    
+    #poda:focus-within > .white::before {
+      transform: translate(-50%, -50%) rotate(443deg);
+      transition: all 4s;
+    }
+    
+    #poda:focus-within > .border::before {
+      transform: translate(-50%, -50%) rotate(430deg);
+      transition: all 4s;
+    }
+
+    .glow {
+      overflow: hidden;
+      filter: blur(30px);
+      opacity: 0.4;
+      max-height: 80px;
+      max-width: 270px;
+    }
+    
+    .glow:before {
+      content: "";
+      z-index: -2;
+      text-align: center;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(60deg);
+      position: absolute;
+      width: 800px;
+      height: 800px;
+      background-repeat: no-repeat;
+      background-position: 0 0;
+      background-image: conic-gradient(
+        #000,
+        #402fb5 5%,
+        #000 38%,
+        #000 50%,
+        #cf30aa 60%,
+        #000 87%
+      );
+      transition: all 2s;
+    }
+
+    #main {
+      position: relative;
+    }
+    
+    #search-icon {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 20px;
+      justify-items: center;
+      margin-bottom: 40px;
+    }
+    
+    .tool-card {
+      width: 100px;
+      padding: 10px;
+      background-color: var(--card-bg);
+      border-radius: 15px;
+      transition: transform .3s ease, box-shadow .3s ease;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid var(--primary-color);
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -khtml-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    .tool-card-border {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      border-radius: 15px;
+      padding: 2px;
+      background: conic-gradient(from var(--angle), var(--primary-color), #cf30aa, var(--primary-color));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      animation: 3s rotate linear infinite;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .tool-card:hover .tool-card-border {
+      opacity: 1;
+      animation-duration: 3s;
+    }
+    
+    .tool-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+    }
+    
+    .tool-card:active {
+      transform: scale(0.95);
+    }
+    
+    .tool-icon {
+      width: 100px;
+      height: 100px;
+      margin-bottom: 8px;
+      transition: transform 0.3s ease;
+      -webkit-user-drag: none;
+      user-drag: none;
+    }
+    
+    .tool-card:hover .tool-icon {
+      transform: scale(1.1);
+    }
+    
+    .tool-name {
+      font-size: 0.85rem;
+      color: white;
+      word-break: break-word;
+      text-shadow: 0 0 5px rgba(0,255,255,0.3);
+    }
+    
+    .scan-line {
+      position: absolute;
+      top: -100%;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #00ff41;
+      box-shadow: 0 0 12px #00ff41, 0 0 20px rgba(0, 255, 65, 0.5);
+      opacity: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    
+    .tool-card:hover .scan-line {
+      animation: modernScan 1.8s linear infinite;
+      opacity: 1;
+    }
+    
+    @keyframes modernScan {
+      0% { top: -5%; opacity: 0; }
+      15% { opacity: 1; }
+      85% { opacity: 1; }
+      100% { top: 105%; opacity: 0; }
+    }
+    
+    .loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: transparent;
+      border-radius: 50%;
+      box-shadow: 15px 15px 40px rgba(0,0,0,0.55);
+      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .loader::before {
+      content: '';
+      position: absolute;
+      inset: 10px;
+      background: transparent;
+      border: 1px dashed #444;
+      border-radius: 50%;
+      box-shadow: inset -5px -5px 25px rgba(0,0,0,0.25),
+      inset 5px 5px 35px rgba(0,0,0,0.25);
+    }
+
+    .loader::after {
+      content: '';
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px dashed #444;
+      box-shadow: inset -5px -5px 25px rgba(0,0,0,0.25),
+      inset 5px 5px 35px rgba(0,0,0,0.25);
+    }
+
+    .loader span {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 50%;
+      height: 100%;
+      background: transparent;
+      transform-origin: top left;
+      animation: radar81 2s linear infinite;
+      border-top: 1px dashed #fff;
+    }
+
+    .loader span::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: seagreen;
+      transform-origin: top left;
+      transform: rotate(-55deg);
+      filter: blur(20px) drop-shadow(10px 10px 10px seagreen);
+    }
+
+    @keyframes radar81 {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+    
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin: 25px 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat-box {
+      padding: 8px 20px;
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 25px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: auto;
+      white-space: nowrap;
+    }
+    
+    .stat-icon {
+      font-size: 1.2rem;
+      color: var(--primary-color);
+    }
+    
+    .stat-value {
+      font-size: 1rem;
+      color: white;
+      font-weight: bold;
+    }
+    
+    .online-indicator {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .online-dot {
+      width: 10px;
+      height: 10px;
+      background-color: #00ff00;
+      border-radius: 50%;
+      animation: blink 1.5s infinite;
+      box-shadow: 0 0 8px #00ff00;
+    }
+    
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+    
+    .online-text {
+      color: white;
+      font-size: 1rem;
+    }
+    
+    .footer {
+      margin-top: 30px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    /* New Install Button Style */
+    .install-button {
+      cursor: pointer;
+      font-size: 1.2rem;
+      border-radius: 16px;
+      border: none;
+      padding: 2px;
+      background: radial-gradient(circle 80px at 80% -10%, #ffffff, #181b1b);
+      position: relative;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 250px;
+      box-sizing: border-box;
+    }
+    
+    .install-button::after {
+      content: "";
+      position: absolute;
+      width: 65%;
+      height: 60%;
+      border-radius: 120px;
+      top: 0;
+      right: 0;
+      box-shadow: 0 0 20px #ffffff38;
+      z-index: -1;
+    }
+    
+    .install-button .blob1 {
+      position: absolute;
+      width: 70px;
+      height: 100%;
+      border-radius: 16px;
+      bottom: 0;
+      left: 0;
+      background: radial-gradient(
+        circle 60px at 0% 100%,
+        #3fe9ff,
+        #0000ff80,
+        transparent
+      );
+      box-shadow: -10px 10px 30px #0051ff2d;
+    }
+    
+    .install-button .blob2 {
+      display: none; /* Not used in this design */
+    }
+    
+    .install-button .inner {
+      padding: 14px 25px;
+      border-radius: 14px;
+      color: #fff;
+      z-index: 3;
+      position: relative;
+      background: radial-gradient(circle 80px at 80% -50%, #777777, #0f1111);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    
+    .install-button .inner::before {
+      content: "";
+      width: 100%;
+      height: 100%;
+      left: 0;
+      top: 0;
+      border-radius: 14px;
+      background: radial-gradient(
+        circle 60px at 0% 100%,
+        #00e1ff1a,
+        #0000ff11,
+        transparent
+      );
+      position: absolute;
+    }
+    
+    .install-button .btn-icon-circle {
+      width: 28px;
+      height: 28px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary-color);
+      box-shadow: 0 0 5px var(--primary-color);
+    }
+    
+    .footer-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 30px;
+      background: linear-gradient(45deg, #25D366, #128C7E);
+      color: white;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: all 0.3s ease;
+      font-weight: bold;
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+      position: relative;
+      overflow: hidden;
+      min-width: 250px;
+    }
+
+    .footer-button:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: 0.5s;
+    }
+    
+    .footer-button:hover:before {
+      left: 100%;
+    }
+    
+    .footer-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4);
+    }
+    
+    .watermark {
+      font-family: 'Baumans', cursive;
+      color: var(--accent-color);
+      font-size: 0.9rem;
+      margin-top: 15px;
+      text-shadow: 0 0 5px rgba(93, 189, 131, 0.5);
+    }
+    
+    .popup-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+    
+    .glass-popup {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 450px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(15px);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .glass-popup::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(45deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+      transform: rotate(45deg);
+      animation: shine 3s infinite;
+    }
+    
+    @keyframes shine {
+      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+      100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+    }
+    
+    .glass-popup h3 {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      font-family: 'Nova Square', cursive;
+      font-size: 1.8rem;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+    
+    .glass-popup p {
+      margin-bottom: 25px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .glass-popup-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .glass-popup-btn {
+      padding: 12px 25px;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .glass-popup-primary {
+      background: linear-gradient(45deg, var(--primary-color), #0099cc);
+      color: black;
+    }
+    
+    .glass-popup-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .glass-popup-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .glass-popup-btn:active {
+      transform: translateY(-1px);
+    }
+    
+    .bottom-popup-overlay {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      display: none;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    
+    .bottom-popup {
+      background: rgba(20, 25, 45, 0.95);
+      border-radius: 20px 20px 0 0;
+      padding: 25px;
+      max-width: 500px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 -5px 25px rgba(0, 255, 255, 0.3);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      border-bottom: none;
+      backdrop-filter: blur(10px);
+      transform: translateY(100%);
+      animation: slideUp 0.5s ease forwards;
+    }
+    
+    @keyframes slideUp {
+      to {
+        transform: translateY(0);
+      }
+    }
+    
+    .bottom-popup h3 {
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      font-family: 'Nova Square', cursive;
+      font-size: 1.5rem;
+      text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+    }
+    
+    .bottom-popup p {
+      margin-bottom: 20px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .bottom-popup-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .bottom-popup-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 50px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .bottom-popup-primary {
+      background: linear-gradient(45deg, var(--primary-color), #0099cc);
+      color: black;
+    }
+    
+    .bottom-popup-secondary {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    
+    .bottom-popup-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .rating-popup .stars {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .rating-popup .star {
+      font-size: 2rem;
+      color: #555;
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+    
+    .rating-popup .star:hover,
+    .rating-popup .star.active {
+      color: gold;
+      text-shadow: 0 0 10px gold;
+    }
+    
+    .ad-popup {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      background: rgba(30, 35, 55, 0.95);
+      border: 1px solid rgba(93, 189, 131, 0.3);
+    }
+    
+    .ad-popup h3 {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.8rem;
+      color: var(--accent-color);
+    }
+    
+    .ad-popup p {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+    
+    .report-bug-container {
+      margin-top: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(10, 15, 30, 0.7), rgba(20, 25, 45, 0.7));
+      border: 1px solid rgba(0, 255, 255, 0.2);
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0, 255, 255, 0.1);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .report-bug-container h3 {
+      font-family: 'Nova Square', cursive;
+      color: var(--primary-color);
+      margin-bottom: 15px;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .report-bug-container h3 i {
+      font-size: 1.2rem;
+    }
+    
+    .report-bug-container input, .report-bug-container textarea {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      background-color: rgba(255, 255, 255, 0.08);
+      color: white;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-family: 'Kanit', sans-serif;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    
+    .report-bug-container input:focus, .report-bug-container textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 8px rgba(0, 255, 255, 0.2);
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+    
+    .report-bug-container textarea {
+      height: 90px;
+      resize: none;
+    }
+    
+    .report-bug-container button {
+      padding: 10px 20px;
+      background: linear-gradient(45deg, #28a745, #20c997);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 3px 8px rgba(40, 167, 69, 0.2);
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      letter-spacing: 0.5px;
+    }
+    
+    .report-bug-container button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(40, 167, 69, 0.3);
+      background: linear-gradient(45deg, #20c997, #28a745);
+    }
+    
+    .report-bug-container button:active {
+      transform: translateY(0);
+    }
+    
+    #bug-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      min-height: 20px;
+      padding: 5px;
+      border-radius: 5px;
+      transition: all 0.3s ease;
+    }
+    
+    @property --angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+    
+    @keyframes rotate {
+      to {
+        --angle: 360deg;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .report-bug-container {
+        padding: 15px;
+        margin-top: 20px;
+      }
+      
+      .report-bug-container h3 {
+        font-size: 1.1rem;
+      }
+      
+      .report-bug-container input, .report-bug-container textarea {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+      }
+      
+      .report-bug-container textarea {
+        height: 80px;
+      }
+      
+      .report-bug-container button {
+        padding: 9px 15px;
+        font-size: 0.85rem;
+      }
+      
+      .notifications-panel {
+        width: 100%;
+        right: -100%;
+      }
+      
+      .notifications-panel.active {
+        right: 0;
+      }
+      
+      .notification-input {
+        width: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wave-bg"><div class="wave"></div></div>
+
+  <div class="container">
+    <div class="title"><span>FTGM</span> <span>TOOLS</span></div>
+    <div class="subtitle" id="mainSubtitle">Developed By Rana Faisal Ali | FTGM</div>
+    
+    <div class="search-container">
+      <div id="poda">
+        <div class="glow"></div>
+        <div class="darkBorderBg"></div>
+        <div class="darkBorderBg"></div>
+        <div class="darkBorderBg"></div>
+        <div class="white"></div>
+        <div class="border"></div>
+        <div id="main">
+          <input placeholder="Search..." type="text" name="text" class="input" id="searchInput" />
+          <div id="input-mask"></div>
+          <div id="pink-mask"></div>
+          <div id="search-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              viewBox="0 0 24 24"
+              stroke-width="2"
+              stroke-linejoin="round"
+              stroke-linecap="round"
+              height="20"
+              fill="none"
+              class="feather feather-search"
+            >
+              <circle stroke="url(#search)" r="8" cy="11" cx="11"></circle>
+              <line
+                stroke="url(#searchl)"
+                y2="16.65"
+                y1="22"
+                x2="16.65"
+                x1="22"
+              ></line>
+              <defs>
+                <linearGradient gradientTransform="rotate(50)" id="search">
+                  <stop stop-color="#f8e7f8" offset="0%"></stop>
+                  <stop stop-color="#b6a9b7" offset="50%"></stop>
+                </linearGradient>
+                <linearGradient id="searchl">
+                  <stop stop-color="#b6a9b7" offset="0%"></stop>
+                  <stop stop-color="#837484" offset="50%"></stop>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Notifications Button - Same Style as Search Bar -->
+    <div class="notifications-btn-container">
+      <div id="notification-poda">
+        <div class="notification-glow"></div>
+        <div class="notification-darkBorderBg"></div>
+        <div class="notification-darkBorderBg"></div>
+        <div class="notification-darkBorderBg"></div>
+        <div class="notification-white"></div>
+        <div class="notification-border"></div>
+        <div id="notification-main">
+          <div class="notification-input" id="notification-input">Notifications</div>
+          <div id="notification-input-mask"></div>
+          <div id="notification-pink-mask"></div>
+          <div id="notification-bell-icon">
+            <svg class="bell" viewBox="0 0 448 512"><path d="M224 0c-17.7 0-32 14.3-32 32V49.9C119.5 61.4 64 124.2 64 200v33.4c0 45.4-15.5 89.5-43.8 124.9L5.3 377c-5.8 7.2-6.9 17.1-2.9 25.4S14.8 416 24 416H424c9.2 0 17.6-5.3 21.6-13.6s2.9-18.2-2.9-25.4l-14.9-18.6C399.5 322.9 384 278.8 384 233.4V200c0-75.8-55.5-138.6-128-150.1V32c0-17.7-14.3-32-32-32zm0 96h8c57.4 0 104 46.6 104 104v33.4c0 47.9 13.9 94.6 39.7 134.6H72.3C98.1 328 112 281.3 112 233.4V200c0-57.4 46.6-104 104-104h8zm64 352H224 160c0 17 6.7 33.3 18.7 45.3s28.3 18.7 45.3 18.7s33.3-6.7 45.3-18.7s18.7-28.3 18.7-45.3z"></path></svg>
+          </div>
+          <div class="notification-arrow">›</div>
+          <div class="notification-badge" id="notification-badge" style="display: none;">0</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Notifications Panel -->
+    <div class="notifications-panel" id="notifications-panel">
+      <div class="notifications-header">
+        <h3>Notifications</h3>
+        <button class="close-notifications" id="close-notifications">×</button>
+      </div>
+      <div class="notifications-list" id="notifications-list">
+        <div class="no-notifications">No notifications yet</div>
+      </div>
+    </div>
+    
+    <div class="tool-grid" id="tools"></div>
+    
+    <div class="stats-container">
+      <div class="stat-box">
+        <i class="fas fa-eye stat-icon"></i>
+        <div class="stat-value" id="viewsCount">0</div>
+      </div>
+      
+      <div class="stat-box">
+        <div class="online-indicator">
+          <div class="online-dot"></div>
+          <div class="online-text">System Online</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="popup-overlay" class="popup-overlay">
+      <div class="glass-popup">
+        <h3 id="popup-title">FTGM Tools Premium</h3>
+        <p id="popup-message">Unlock the full potential of our toolkit with premium features and exclusive access.</p>
+        <div class="glass-popup-buttons">
+          <button class="glass-popup-btn glass-popup-primary" id="popup-btn1">Get Premium</button>
+          <button class="glass-popup-btn glass-popup-secondary" id="popup-close-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="ad-popup-overlay" class="bottom-popup-overlay">
+      <div class="bottom-popup ad-popup">
+        <h3 id="ad-popup-title">Special Offer</h3>
+        <p id="ad-popup-description">Check out our latest features and updates!</p>
+        <div class="bottom-popup-buttons">
+          <button class="bottom-popup-btn bottom-popup-primary" id="ad-load-btn">More Details</button>
+          <button class="bottom-popup-btn bottom-popup-secondary" id="ad-close-btn">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="rating-popup-overlay" class="bottom-popup-overlay">
+      <div class="bottom-popup rating-popup">
+        <h3>Rate Our Toolkit</h3>
+        <p>How would you rate your experience with FTGM Tools?</p>
+        <div class="stars">
+          <span class="star" data-rating="1">★</span>
+          <span class="star" data-rating="2">★</span>
+          <span class="star" data-rating="3">★</span>
+          <span class="star" data-rating="4">★</span>
+          <span class="star" data-rating="5">★</span>
+        </div>
+        <button class="bottom-popup-btn bottom-popup-primary" id="submit-rating-btn">Submit Rating</button>
+      </div>
+    </div>
+
+    <div class="footer">
+      <a href="https://whatsapp.com/channel/0029Vb6eVps5kg73BCVOXP0O" target="_blank" class="footer-button">Access Main Channel</a>
+      <a href="https://ftgm.pages.dev" target="_blank" class="install-button">
+        <div class="blob1"></div>
+        <div class="inner">
+          <div class="btn-icon-circle" style="background-image: url('https://i.postimg.cc/7hHz3CG9/FTGM-TOOLS.png');"></div>
+          Install FTGM TOOLS
+        </div>
+      </a>
+      <div class="watermark">© Developed By Rana Faisal Ali | FTGM HACKS</div>
+    </div>
+    
+    <div class="report-bug-container">
+      <h3><i class="fas fa-comment-alt"></i> Leave a Comment</h3>
+      <input type="email" id="bug-email" placeholder="Your Email (e.g., example@gmail.com)" required/>
+      <textarea id="bug-message" placeholder="Describe the bug or suggestion..." required></textarea>
+      <button id="send-bug-btn"><i class="fas fa-paper-plane"></i> Submit Your Message</button>
+      <p id="bug-status"></p>
+    </div>
+  </div>
+
+  <audio id="hackerClick" src="https://n.f-a-k.workers.dev/mixkit-sci-fi-click.wav" preload="auto"></audio>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+  <script>
+    const firebaseConfig = {
+      databaseURL: "https://ftgmtools-b85e5-default-rtdb.firebaseio.com/",
+    };
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    const settingsRef = database.ref('settings');
+    const reportsRef = database.ref('reports');
+    const visitorRef = database.ref('visitors/count');
+    const ratingsRef = database.ref('ratings');
+    const adsRef = database.ref('ads');
+    const notificationsRef = database.ref('notifications');
+    
+    function formatNumber(num) {
+      if (num >= 1000000) {
+        return (num / 1000000).toFixed(1) + 'M';
+      } else if (num >= 1000) {
+        return (num / 1000).toFixed(1) + 'K';
+      }
+      return num.toString();
+    }
+    
+    visitorRef.transaction((currentCount) => {
+      return (currentCount || 0) + 1;
+    });
+
+    visitorRef.on('value', (snapshot) => {
+      const count = snapshot.val() || 0;
+      const formattedCount = formatNumber(count);
+      document.getElementById('viewsCount').innerText = formattedCount;
+    });
+
+    // Notifications functionality
+    let lastSeenNotificationTime = localStorage.getItem('lastSeenNotificationTime') || 0;
+    let notifications = [];
+    
+    function loadNotifications() {
+      notificationsRef.on('value', (snapshot) => {
+        const data = snapshot.val();
+        notifications = [];
+        const notificationsList = document.getElementById('notifications-list');
+        notificationsList.innerHTML = '';
+        
+        if (data) {
+          // Convert to array and sort by timestamp (newest first)
+          Object.entries(data).forEach(([key, notification]) => {
+            if (notification) {
+              notifications.push({
+                id: key,
+                ...notification
+              });
+            }
+          });
+          
+          // Sort by timestamp (newest first)
+          notifications.sort((a, b) => {
+            const timeA = new Date(a.timestamp || 0).getTime();
+            const timeB = new Date(b.timestamp || 0).getTime();
+            return timeB - timeA;
+          });
+          
+          // Display notifications
+          notifications.forEach(notification => {
+            const div = document.createElement('div');
+            div.className = 'notification-item';
+            
+            // Check if notification is unread
+            const notificationTime = new Date(notification.timestamp).getTime();
+            if (notificationTime > lastSeenNotificationTime) {
+              div.classList.add('unread');
+            }
+            
+            const date = new Date(notification.timestamp).toLocaleString();
+            div.innerHTML = `
+              <div class="notification-title">${notification.title || 'Notification'}</div>
+              <div class="notification-message">${notification.message || ''}</div>
+              <div class="notification-time">${date}</div>
+            `;
+            notificationsList.appendChild(div);
+          });
+        } else {
+          notificationsList.innerHTML = '<div class="no-notifications">No notifications yet</div>';
+        }
+        
+        // Update badge count
+        updateNotificationBadge();
+      });
+    }
+    
+    function updateNotificationBadge() {
+      const badge = document.getElementById('notification-badge');
+      const unreadCount = notifications.filter(notification => {
+        const notificationTime = new Date(notification.timestamp).getTime();
+        return notificationTime > lastSeenNotificationTime;
+      }).length;
+      
+      if (unreadCount > 0) {
+        badge.style.display = 'flex';
+        badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+      } else {
+        badge.style.display = 'none';
+      }
+    }
+    
+    // Open notifications panel
+    document.getElementById('notification-poda').addEventListener('click', function() {
+      document.getElementById('notifications-panel').classList.add('active');
+      // Mark all as read when panel is opened
+      lastSeenNotificationTime = Date.now();
+      localStorage.setItem('lastSeenNotificationTime', lastSeenNotificationTime);
+      updateNotificationBadge();
+    });
+    
+    // Close notifications panel
+    document.getElementById('close-notifications').addEventListener('click', function() {
+      document.getElementById('notifications-panel').classList.remove('active');
+    });
+    
+    // Close panel when clicking outside
+    document.addEventListener('click', function(event) {
+      const panel = document.getElementById('notifications-panel');
+      const btn = document.getElementById('notification-poda');
+      
+      if (panel.classList.contains('active') && 
+          !panel.contains(event.target) && 
+          !btn.contains(event.target)) {
+        panel.classList.remove('active');
+      }
+    });
+
+    const hardcodedTools = [
+        { name: "Quran Recitation", url: "quranpak.html", icon: "https://fak-h.jokerkeep057.workers.dev/wbB2S", category: "other" },
+        { name: "True Caller", url: "mod-tools.html", icon: "https://i.postimg.cc/zXyvsrJf/T-CALLER.png", category: "other" },
+        { name: "Pak Sim Data", url: "https://ftgmdb.pages.dev", icon: "https://fak-h.jokerkeep057.workers.dev/IkdaX", category: "other" },
+        { name: "FTGM EDITOR", url: "https://ftgm-ai-editor.rf.gd", icon: "https://fak-h.jokerkeep057.workers.dev/g8Hnc", category: "dev" },
+        { name: "Full Site Hacker", url: "full-site-hack.html", icon: "https://fak-h.jokerkeep057.workers.dev/gsaCh", category: "dev" },
+        { name: "Remove BG", url: "bgremover.html", icon: "https://i.postimg.cc/RFCVXrsC/FTGM-BGM.png", category: "other" },
+        { name: "Free Hosting", url: "https://ftgm.pages.dev", icon: "https://i.postimg.cc/HWhs4hbZ/free-Hosting.png", category: "dev" },
+        { name: "Temp Mail", url: "t-mail.html", icon: "https://fak-h.jokerkeep057.workers.dev/HQtc9", category: "other" },
+        { name: "Live Channels", url: "live-tv.html", icon: "https://fak-h.jokerkeep057.workers.dev/TvJPY", category: "other" },
+        { name: "Reels Downloader", url: "instasaver.html", icon: "https://i.postimg.cc/yYL9yT7M/INSTA-SAVER-FTGM.png", category: "social" },
+        { name: "FB Downloader", url: "itol.html", icon: "https://i.postimg.cc/65MRfh99/FB-SAVER-FTGM.png", category: "social" },
+        { name: "Tiktok Downloader", url: "ttsaver.html", icon: "https://fak-h.jokerkeep057.workers.dev/bSS61", category: "social" },
+        { name: "CapCut Pro", url: "https://www.mediafire.com/file/3ijrl0avnddhowa/CapCut+Pro+By+FTGM.apk/file", icon: "https://i.postimg.cc/cLYGxVBv/Capcut-Pro-FTGM.png", category: "other" },
+        { name: "Link Shortener", url: "https://ftgm-url-shortener.vercel.app/", icon: "https://i.postimg.cc/KcLfs51p/IMG-20250610-WA0031-removebg-preview.png", category: "other" },
+        { name: "Web Cloner", url: "webcopper.html", icon: "https://fak-h.jokerkeep057.workers.dev/ucGMY", category: "dev" },
+        { name: "Thumbnail Saver", url: "ytt-saver.html", icon: "https://fak-h.jokerkeep057.workers.dev/TPtEc", category: "other" },
+        { name: "Post Maker", url: "fonts.html", icon: "https://n.f-a-k.workers.dev/post-maket.png", category: "other" },
+        { name: "1200+ LR Presets", url: "https://www.mediafire.com/file/wgq1e3l6io49jkq/1200%252B_LR_Presets_By_FTGM.zip/file", icon: "https://i.postimg.cc/t4JNSYFH/FTGM-Presets.png", category: "other" },
+        { name: "Mobiles Info", url: "mobile-info.html", icon: "https://fak-h.jokerkeep057.workers.dev/hCzk0", category: "other" },
+        { name: "Text To File", url: "Texttofile.html", icon: "https://i.postimg.cc/mZP4dVW6/ftgm-ocr.png", category: "other" },
+        { name: "HTML Editor", url: "code-editor.html", icon: "https://fak-h.jokerkeep057.workers.dev/hw6hb", category: "dev" },
+        { name: "HTML Encryptor", url: "html-encryptor.html", icon: "https://i.postimg.cc/PqKVLBbt/FTGM-HTML-Locker.png", category: "dev" },
+        { name: "Remini Pro", url: "https://s1.spiderdown.com/Remini/Remini%20v3.7.1126.202516929%20%28Pro%29.apk", icon: "https://i.postimg.cc/h41gwyQB/20251108-000424.png", category: "other" },
+        { name: "Link Locker", url: "url-locker.html", icon: "https://i.postimg.cc/7hG4WqSB/locker.png", category: "dev" },
+        { name: "App Creator", url: "https://www.mediafire.com/file/3dkiik6a9q12whs/FTGM+Web2Apk.apk/file?dkey=ibj0z35o9ig&r=1178", icon: "https://i.postimg.cc/26Q6F768/Webtoapk-FTGM.png", category: "dev" },
+        { name: "Eleven Labs Pro", url: "elevenlabs.html", icon: "https://fak-h.jokerkeep057.workers.dev/R2vAY", category: "other" },
+        { name: "Ai logo Maker", url: "logomakerai.html", icon: "https://i.postimg.cc/g0hwYj96/ailogoftgm.png", category: "other" },
+          { name: "Whatsapp Unban Tool", url: "waunbantool.html", icon: "https://i.postimg.cc/fTy7FPqW/unbantool.png", category: "social" },
+        { name: "Toolkit Maker V2", url: "toolkit-maker.html", icon: "https://fak-h.jokerkeep057.workers.dev/12BDN", category: "dev" },
+        { name: "Social Stalker", url: "social-info.html", icon: "https://fak-h.jokerkeep057.workers.dev/21zEM", category: "social" },
+        { name: "Free SFX", url: "sfx.html", icon: "https://i.postimg.cc/GpX134Qx/sfxicon.png", category: "other" },
+        { name: "Full Site SS", url: "site-ss.html", icon: "https://fak-h.jokerkeep057.workers.dev/n0Dhm", category: "dev" },
+        { name: "Img Resizer", url: "dollar2pkr.html", icon: "https://n.f-a-k.workers.dev/compress.png", category: "other" },
+        { name: "Search Image", url: "wallpaper.html", icon: "https://fak-h.jokerkeep057.workers.dev/i1Yvu", category: "other" },
+        { name: "Calculator", url: "life.html", icon: "https://i.postimg.cc/pdcXGGgF/FTGM-WALLET.png", category: "other" },
+        { name: "Modding Tools", url: "mod-tools.html", icon: "https://fak-h.jokerkeep057.workers.dev/u0SHR", category: "other" },
+                { name: "Telenor Quiz", url: "mod-tools.html", icon: "https://i.postimg.cc/zDs3YQ3w/T-Quiz-FTGM.png", category: "other" },
+                { name: "Whatsapp BOT", url: "https://rd-new-pair-web.vercel.app/", icon: "https://fak-h.jokerkeep057.workers.dev/noILi", category: "social" },
+        { name: "Coming soon", url: "comingsoon.html", icon: "https://i.postimg.cc/7hHz3CG9/FTGM-TOOLS.png", category: "other" }
+    ];
+
+    const grid = document.getElementById('tools');
+
+    function playAndGo(event, destinationUrl) {
+        event.preventDefault();
+        const audio = document.getElementById('hackerClick');
+        audio.currentTime = 0;
+        audio.play();
+        audio.onended = function() { window.location.href = destinationUrl; };
+        setTimeout(() => { if (window.location.href !== destinationUrl) { window.location.href = destinationUrl; } }, 700);
+    }
+
+    function renderTools() {
+        grid.innerHTML = '';
+        const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+        let toolsToRender = searchTerm ? hardcodedTools.filter(tool => tool.name.toLowerCase().includes(searchTerm)) : hardcodedTools;
+        
+        toolsToRender.forEach(tool => {
+            const div = document.createElement('div');
+            div.className = 'tool-card';
+            div.innerHTML = `
+                <div class="tool-card-border"></div>
+                <div class="scan-line"></div>
+                <div class="loader"><span></span></div>
+                <img src="${tool.icon}" class="tool-icon" alt="${tool.name}" onload="this.previousElementSibling.style.display='none'" onerror="this.previousElementSibling.style.display='none'; this.src='https://i.postimg.cc/pXfzRxjh/FTGM-LOGO.png'"/>
+                <div class="tool-name">${tool.name}</div>
+            `;
+            div.onclick = (event) => playAndGo(event, tool.url);
+            grid.appendChild(div);
+        });
+    }
+
+    renderTools();
+    document.getElementById('searchInput').addEventListener('input', renderTools);
+
+    // LETTER BY LETTER ANIMATION FUNCTION
+    function animateSubtitle(text) {
+      const container = document.getElementById('mainSubtitle');
+      container.innerHTML = '';
+      text.split('').forEach((char, index) => {
+        const span = document.createElement('span');
+        span.textContent = char === ' ' ? '\u00A0' : char;
+        span.className = 'letter';
+        span.style.animationDelay = `${index * 0.05}s`;
+        container.appendChild(span);
+      });
+    }
+
+    let lastLoadedSubtitle = "";
+
+    settingsRef.on('value', (snapshot) => {
+      const settings = snapshot.val();
+      if (settings) {
+        const newSubtitle = settings.subtitle || 'A G.O.A.T Tool By Rana Faisal Ali';
+        // Only trigger animation if the subtitle actually changed from Firebase
+        if (newSubtitle !== lastLoadedSubtitle) {
+          animateSubtitle(newSubtitle);
+          lastLoadedSubtitle = newSubtitle;
+        }
+        
+        if (settings.popup) {
+          document.getElementById('popup-title').innerText = settings.popup.title || 'FTGM Tools Premium';
+          document.getElementById('popup-message').innerText = settings.popup.message || 'Unlock the full potential of our toolkit with premium features and exclusive access.';
+          document.getElementById('popup-btn1').innerText = settings.popup.button1Name || 'Get Premium';
+          document.getElementById('popup-btn1').onclick = function() { window.open(settings.popup.button1Link || '#', '_blank'); };
+          if (settings.popup.show && !sessionStorage.getItem('popupShown')) {
+            setTimeout(() => { document.getElementById('popup-overlay').style.display = 'flex'; sessionStorage.setItem('popupShown', 'true'); }, 1000);
+          }
+        }
+      }
+    });
+
+    document.getElementById('popup-close-btn').addEventListener('click', function() {
+      document.getElementById('popup-overlay').style.display = 'none';
+    });
+
+    adsRef.on('value', (snapshot) => {
+      const adData = snapshot.val();
+      if (adData) {
+        document.getElementById('ad-popup-title').innerText = adData.title || 'Special Offer';
+        document.getElementById('ad-popup-description').innerText = adData.description || 'Check out our latest features and updates!';
+        document.getElementById('ad-load-btn').onclick = function() { window.open(adData.url || '#', '_blank'); };
+        if (adData.show && !sessionStorage.getItem('adShown')) {
+          setTimeout(() => { document.getElementById('ad-popup-overlay').style.display = 'flex'; sessionStorage.setItem('adShown', 'true'); }, 20000);
+        }
+      }
+    });
+
+    document.getElementById('ad-close-btn').addEventListener('click', function() {
+      document.getElementById('ad-popup-overlay').style.display = 'none';
+    });
+
+    let ratingSubmitted = localStorage.getItem('ratingSubmitted') === 'true';
+    let selectedRating = 0;
+    if (!ratingSubmitted) { setTimeout(() => { document.getElementById('rating-popup-overlay').style.display = 'flex'; }, 30000); }
+    const stars = document.querySelectorAll('.star');
+    stars.forEach(star => {
+      star.addEventListener('click', function() {
+        selectedRating = parseInt(this.getAttribute('data-rating'));
+        stars.forEach(s => {
+          if (parseInt(s.getAttribute('data-rating')) <= selectedRating) { s.classList.add('active'); } else { s.classList.remove('active'); }
+        });
+      });
+    });
+
+    document.getElementById('submit-rating-btn').addEventListener('click', function() {
+      if (selectedRating > 0) {
+        ratingsRef.push({ rating: selectedRating, timestamp: new Date().toISOString() });
+        localStorage.setItem('ratingSubmitted', 'true');
+        document.getElementById('rating-popup-overlay').style.display = 'none';
+      } else { alert('Please select a rating before submitting.'); }
+    });
+
+    document.getElementById('send-bug-btn').addEventListener('click', () => {
+      const email = document.getElementById('bug-email').value;
+      const message = document.getElementById('bug-message').value;
+      const statusElement = document.getElementById('bug-status');
+      if (!email || !message) { statusElement.innerText = 'Please fill out both fields.'; statusElement.style.color = 'red'; return; }
+      if (!email.endsWith('@gmail.com')) { statusElement.innerText = 'This Email Address is not Valid. Use a Gmail address!'; statusElement.style.color = 'red'; return; }
+      reportsRef.push({ email: email, message: message, timestamp: new Date().toISOString() }).then(() => {
+        statusElement.innerText = 'Sent successfully! Check your mail-box for reply.'; statusElement.style.color = 'lightgreen';
+        document.getElementById('bug-email').value = ''; document.getElementById('bug-message').value = '';
+      }).catch((error) => { statusElement.innerText = 'Error sending report: ' + error.message; statusElement.style.color = 'red'; });
+    });
+    
+    // Load notifications
+    loadNotifications();
+    
+    document.addEventListener('contextmenu', (e) => { if (e.target.closest('.tool-card')) { e.preventDefault(); return false; } });
+    document.addEventListener('selectstart', (e) => { if (e.target.closest('.tool-card')) { e.preventDefault(); return false; } });
+  </script>
+</body>
+</html>
