@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTGM MODS | Premium Apps</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/scrollreveal"></script>
+
+    <style>
+        :root {
+            --primary: linear-gradient(135deg, #00f2fe, #4facfe);
+            --bg: #08080a;
+            --glass: rgba(255, 255, 255, 0.04);
+            --border: rgba(255, 255, 255, 0.1);
+            --highlight: #00d4ff;
+            --radius: 22px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; outline: none; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            background: radial-gradient(circle at top right, #1a1a2e, #08080a);
+        }
+
+        /* Premium Shimmer Effect */
+        .shimmer {
+            background: linear-gradient(90deg, #fff, var(--highlight), #7e00ff, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 3s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* Header & Battery */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 15px 6%;
+            background: rgba(8, 8, 10, 0.8);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .battery-ui {
+            background: rgba(255,255,255,0.05);
+            padding: 5px 15px;
+            border-radius: 50px;
+            border: 1px solid var(--highlight);
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Controls Section */
+        .controls {
+            padding: 130px 6% 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px 18px 60px;
+            border-radius: 50px; /* Fully Rounded */
+            background: var(--glass);
+            border: 1px solid var(--border);
+            color: #fff;
+            font-size: 16px;
+            transition: 0.4s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--highlight);
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.2);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 25px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--highlight);
+            font-size: 1.2rem;
+        }
+
+        .tabs-wrapper {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .tabs-wrapper::-webkit-scrollbar { display: none; }
+
+        .filter-tab {
+            padding: 10px 24px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            cursor: pointer;
+            white-space: nowrap;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .filter-tab.active {
+            background: var(--primary);
+            border-color: transparent;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        /* App Grid */
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 6% 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .app-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 25px;
+            text-align: center;
+            transition: 0.4s;
+            backdrop-filter: blur(10px);
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .app-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--highlight);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        .app-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+            object-fit: cover;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .app-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 6px; }
+        .app-desc { font-size: 0.85rem; color: #aaa; line-height: 1.4; height: 40px; overflow: hidden; }
+
+        .dl-btn {
+            margin-top: 20px;
+            display: block;
+            padding: 12px;
+            background: var(--primary);
+            border-radius: 15px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: rgba(0,0,0,0.4);
+            border-top: 1px solid var(--border);
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .app-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div style="display:flex; align-items:center; gap:12px;">
+            <i class="fas fa-shield-halved" style="color:var(--highlight); font-size:1.8rem;"></i>
+            <h2 class="shimmer">FTGM PRO MODS</h2>
+        </div>
+        <div class="battery-ui">
+            <i class="fas fa-battery-full" id="bat-icon"></i>
+            <span id="bat-val">--%</span>
+        </div>
+    </header>
+
+    <div class="controls">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="appSearch" placeholder="Search for premium applications...">
+        </div>
+        <div class="tabs-wrapper" id="tabContainer">
+            </div>
+    </div>
+
+    <div class="app-grid" id="appGrid">
+        </div>
+
+    <footer>
+        <p>Copyright 2026 | <strong>FTGM Official</strong></p>
+    </footer>
+
+    <script>
+        const appDatabase = [
+            { name: "CapCut Pro", cat: "Video", desc: "Unlock premium effects & no watermark", img: "https://liteapks.com/wp-content/uploads/2022/04/capcut-video-editor-150x150.png", url: "https://ftgmtools.pages.dev" },
+            { name: "SnapTube Pro", cat: "Video", desc: "Download videos and music in 4K", img: "https://img.utdstc.com/icon/b11/7ce/b117ce7ff728bd1bf2883fdffdcb170f487a793a8f65db956649a846861e138c:200", url: "https://dl.dropboxusercontent.com/scl/fi/dfp8xjcl6hxpgi8kbtetm/Snaptube_v7.42.0.74250110_MOD.apk?rlkey=x0lx7hv941hmcbwcrzx0d7o6a" },
+            { name: "DuoLingo Pro", cat: "Education", desc: "Unlocked courses and ad-free learning", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Duolingo_logo.svg/1200px-Duolingo_logo.svg.png", url: "https://dl.dropboxusercontent.com/scl/fi/4l5mmxzjndc4dobcy9gos/Duolingo_v6.37.2_MOD.apk?rlkey=3wdtimoev7cczctaf0n1crv5j" },
+            { name: "Alight Motion", cat: "Video", desc: "Professional motion graphics unlocked", img: "https://image.winudf.com/v2/image1/Y29tLmFsaWdodGNyZWF0aXZlLm1vdGlvbl9pY29uXzE1ODg2NDc4NTZfMDYw/icon.webp?w=280&fakeurl=1&type=.webp", url: "https://dl.dropboxusercontent.com/scl/fi/dkxd7ozte8c3jedd4ywal/Alight_Motion_v5.0.271.1002592_MOD.apk?rlkey=peyv8bk89g8suszae96678ky2" },
+            { name: "AudioMack Pro", cat: "Music", desc: "Offline playback and premium stream", img: "https://img.utdstc.com/icon/8c6/06e/8c606e18c633bdba3d9b1adcd79e681c7013a86b0dd47fbe68d2ac6726218a4a:200", url: "https://dl.dropboxusercontent.com/scl/fi/73pnw9ba9k1mer3ohxf19/Audiomack_v7.2.0_MOD.apk?rlkey=vjh5u6njgrm40q6z0426t6ik9" },
+            { name: "Hypic Pro", cat: "Photo", desc: "AI-powered aesthetic photo editor", img: "https://play-lh.googleusercontent.com/9v_mX-6oF0R6N5", url: "https://hole.apkdone.io/s/6ocjAJZ3cSbkWTE/download" },
+            { name: "Epik Editor", cat: "Photo", desc: "Professional editing with AI tools", img: "https://play-lh.googleusercontent.com/f7o_5oY6W", url: "https://hole.apkdone.io/s/2AdzW5wjpQFaoo8/download" },
+            { name: "MX Player Pro", cat: "Tools", desc: "Ads removed and all codecs unlocked", img: "https://upload.wikimedia.org/wikipedia/commons/b/b2/MX_Player_Logo.png", url: "https://dl.dropboxusercontent.com/scl/fi/q891aqhq49gzd4xrsr6jr/MX-Player-Pro-1.86.0.apk?rlkey=wj9g5we88tpry1qvx6yjy876s" },
+            { name: "Pocket FM", cat: "Music", desc: "Unlimited coins for audio series", img: "https://upload.wikimedia.org/wikipedia/en/thumb/e/ef/Pocket_FM_Logo.png/220px-Pocket_FM_Logo.png", url: "https://dl.dropboxusercontent.com/scl/fi/i367iznudct77i5s1ujia/Pocket-FM_6.5.4-By-AnamarApk.apk?rlkey=0dtbku42u20aiovkngtgt2f09" },
+            { name: "GTA SA Mod", cat: "Games", desc: "San Andreas with high graphics mod", img: "https://upload.wikimedia.org/wikipedia/en/c/c4/GTASanAndreas.jpg", url: "https://www.mediafire.com/file/cze7erxd6rz0p7c/GTA San Andreas Mod v2.11.264 - espacioapk.com.apk" },
+            { name: "InShot Pro", cat: "Video", desc: "Premium transitions and stickers", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/InShot_logo.png/1200px-InShot_logo.png", url: "https://dl.dropboxusercontent.com/scl/fi/16ly2cxjw5qprmox5wdp8/InShot-Pro-v2.100.1475.apk?rlkey=2uf4h9zju77f0pddhbrcx5eux" },
+            { name: "Lightroom", cat: "Photo", desc: "Full premium presets unlocked", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Adobe_Photoshop_Lightroom_CC_logo.svg/1200px-Adobe_Photoshop_Lightroom_CC_logo.svg.png", url: "https://dl.dropboxusercontent.com/scl/fi/kksa5j8bw4y7sel09ikc8/Lightroom-Premium-v10.2.0.apk?rlkey=25ywn4z00bzuzx2rlz6k6pcty" },
+            { name: "CamScanner", cat: "Tools", desc: "No watermark and HD scanning", img: "https://img.utdstc.com/icon/7b3/1c0/7b31c0e9cd9123f867f7fad5968ccf324f4b61e8c1206c94c947abc007e8030b:200", url: "https://dl.dropboxusercontent.com/scl/fi/2kojso0x4pzi3i3k16fh5/CamScanner-Pro-v6.74.0.2410250000.apk?rlkey=xkf74puy68ppyr4isbowk9ptg" },
+            { name: "Filmora Pro", cat: "Video", desc: "AI video creator and editor", img: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Filmora_Logo.png/1200px-Filmora_Logo.png", url: "https://dl.dropboxusercontent.com/scl/fi/4eee97d2dku1rhp0otumf/Filmora-Pro-v13.6.50.apk?rlkey=k7uspggyaksqztoba64c9xoqe" },
+            { name: "VPN Master", cat: "Tools", desc: "High-speed premium servers", img: "https://cdn-icons-png.flaticon.com/512/3845/3845813.png", url: "https://dl.dropboxusercontent.com/scl/fi/asj6qs2sxem78cws5gzwt/Speedy-Quark-VPN-v2.1.2-MOD.apk?rlkey=myjrbanf6h43zel56esvq2gms" },
+            { name: "Remini Pro", cat: "Photo", desc: "Enhance blurry photos with AI", img: "https://play-lh.googleusercontent.com/Y8X4q9q9q9", url: "https://dl.dropboxusercontent.com/scl/fi/9d36hxoi3b9bmgnnec2na/Remini_3.7.967.202512394.apk?rlkey=961yuinwmdu7cmzg032695n13" },
+            { name: "SportX TV", cat: "Live", desc: "Watch live matches in HD", img: "https://cdn-icons-png.flaticon.com/512/523/523674.png", url: "https://dl.dropboxusercontent.com/scl/fi/xhmyhbksfslmwyx7012q3/SportzX_Pro-1.8.apk?rlkey=8bjy5r3uoqmhg712qgknnoniw" },
+            { name: "Zeemo Pro", cat: "Tools", desc: "Auto captions for creators", img: "https://cdn-icons-png.flaticon.com/512/7626/7626666.png", url: "https://dl.dropboxusercontent.com/scl/fi/our8ix0vd76xxqj40xd7f/Zeemo_v4.11.0.apk?rlkey=m9yddrsb65sofdokl8k96fscc" },
+            { name: "Motion Ninja", cat: "Video", desc: "3D visual effects editor", img: "https://cdn-icons-png.flaticon.com/512/10091/10091254.png", url: "https://dl.dropboxusercontent.com/scl/fi/um21d5fko0qqaxl7g0b80/Motion_Ninja_v4.1.8_MOD.apk?rlkey=tzk1ou5t7c5fruu0dopevwpxy" },
+            { name: "Cricfy TV", cat: "Live", desc: "Free live cricket streaming", img: "https://cdn-icons-png.flaticon.com/512/861/861512.png", url: "https://dl.dropboxusercontent.com/scl/fi/a2jmvca89iebuydenfvfq/CRICFy_TV_v4.9_DC2_Mod.apk?rlkey=cf0iuh1paw23wddfjr3vwypb5" },
+            { name: "XPlayer Pro", cat: "Tools", desc: "All-in-one video player", img: "https://cdn-icons-png.flaticon.com/512/5585/5585856.png", url: "https://dl.dropboxusercontent.com/scl/fi/8jwkvtflg67qygkafcdpv/XPlayer_v2.4.4.1_MOD.apk?rlkey=81ijqqy8cpvy7i0i9lry9p57x" },
+            { name: "Moises AI", cat: "Music", desc: "Separate vocals from music", img: "https://cdn-icons-png.flaticon.com/512/461/461238.png", url: "https://dl.dropboxusercontent.com/scl/fi/c6ggjry7vjui8k6ap9fdp/Moises-v2.67.0-Premium.apk?rlkey=d2h4hf85wo20ata5lzal9byjs" },
+            { name: "Course Learner", cat: "Education", desc: "Premium courses for free", img: "https://cdn-icons-png.flaticon.com/512/2436/2436702.png", url: "https://dl.dropboxusercontent.com/scl/fi/ykq63wtmr0xby8yd1ntgj/Course-Learner.apk?rlkey=45vcma5szmhuuxca54gfcexhu" },
+            { name: "Veed.io Pro", cat: "Video", desc: "Cloud based video editing", img: "https://cdn-icons-png.flaticon.com/512/10091/10091262.png", url: "https://dl.dropboxusercontent.com/scl/fi/234shcl2pai9441oj6x9h/Veed____Create_a_perfect_video_2.0_APKPure.apk?rlkey=gmgp5g7wfpc852rjqjrz6iv26" },
+            { name: "Air Brush", cat: "Photo", desc: "Beauty editor & retouch tools", img: "https://cdn-icons-png.flaticon.com/512/2859/2859737.png", url: "https://dl.dropboxusercontent.com/scl/fi/y84pcwdln12al4gmaw00z/AirBrush_7.5.501_arm64-v8a_armeabi-v7a_mod_apkdone.apk?rlkey=gk82o9496pnxe9wrvkx6k263p" }
+        ];
+
+        const container = document.getElementById('appGrid');
+        const tabContainer = document.getElementById('tabContainer');
+        const searchInput = document.getElementById('appSearch');
+
+        function renderApps(list) {
+            container.innerHTML = "";
+            list.forEach(app => {
+                const card = document.createElement('a');
+                card.href = app.url;
+                card.className = "app-card";
+                card.innerHTML = `
+                    <img src="${app.img}" class="app-icon" onerror="this.src='https://cdn-icons-png.flaticon.com/512/512/512398.png'">
+                    <div class="app-name">${app.name}</div>
+                    <div class="app-desc">${app.desc}</div>
+                    <div class="dl-btn"><i class="fas fa-download"></i> DOWNLOAD</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function setupFilters() {
+            const cats = ["All", ...new Set(appDatabase.map(a => a.cat))];
+            cats.forEach(cat => {
+                const btn = document.createElement('div');
+                btn.className = `filter-tab ${cat === "All" ? "active" : ""}`;
+                btn.innerText = cat;
+                btn.onclick = () => {
+                    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+                    btn.classList.add('active');
+                    filterAction();
+                };
+                tabContainer.appendChild(btn);
+            });
+        }
+
+        function filterAction() {
+            const query = searchInput.value.toLowerCase();
+            const activeTab = document.querySelector('.filter-tab.active').innerText;
+            
+            const filtered = appDatabase.filter(a => {
+                const matchesTab = activeTab === "All" || a.cat === activeTab;
+                const matchesSearch = a.name.toLowerCase().includes(query);
+                return matchesTab && matchesSearch;
+            });
+            renderApps(filtered);
+        }
+
+        searchInput.oninput = filterAction;
+
+        // Battery System
+        if(navigator.getBattery) {
+            navigator.getBattery().then(bat => {
+                const update = () => {
+                    document.getElementById('bat-val').innerText = Math.round(bat.level * 100) + "%";
+                }
+                update(); bat.onlevelchange = update;
+            });
+        }
+
+        // Initialize
+        setupFilters();
+        renderApps(appDatabase);
+        ScrollReveal().reveal('.app-card', { delay: 200, distance: '30px', interval: 100, origin: 'bottom' });
+
+    </script>
+</body>
+</html>
