@@ -19,7 +19,7 @@ const T = (name, icon, url, category = "other") => ({ name, icon, url, category 
 
 const FTGM_TOOLS = [
   T("Quran Recitation", "quran-recitation.png", "quranpak.html", "other"),
-  T("True Caller", "true-caller.png", "https://truecaller-web.pages.dev/", "other"),
+  T("True Caller", "true-caller.png", "true-caller.html", "other"),
   T("Pak Sim Data", "pak-sim-data.png", "https://ftgmdb.pages.dev", "other"),
   T("Whatsapp BOT", "ftgm-bot.png", "https://ftgm-wa-bot.pages.dev/", "dev"),
   T("Full Site Hacker", "full-site-hacker.png", "full-site-hack.html", "dev"),
@@ -28,7 +28,7 @@ const FTGM_TOOLS = [
   T("Temp Mail", "temp-mail.png", "t-mail.html", "other"),
   T("Live Channels", "live-channels.png", "live-tv.html", "other"),
   T("Reels Downloader", "reels-downloader.png", "insta-saver.html", "social"),
-  T("FB Downloader", "fb-downloader.png", "itol.html", "social"),
+  T("FB Downloader", "fb-downloader.png", "fb-saver.html", "social"),
   T("Tiktok Downloader", "tiktok-downloader.png", "https://fff-tiksaver.vercel.app/", "social"),
   T("CapCut Pro", "capcut-pro.png", "https://www.mediafire.com/file/373wek93wmrg23j/CAPCUT+PRO+BY+FTGM.apk/file", "other"),
   T("Capcut Saver", "capcut-saver.png", "cap-saver.html", "other"),
