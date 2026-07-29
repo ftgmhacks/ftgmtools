@@ -23,7 +23,7 @@ const FTGM_TOOLS = [
   T("Pak Sim Data", "pak-sim-data.png", "https://ftgmdb.pages.dev", "other"),
   T("Whatsapp BOT", "ftgm-bot.png", "https://ftgm-wa-bot.pages.dev/", "dev"),
   T("Full Site Hacker", "full-site-hacker.png", "full-site-hack.html", "dev"),
-  T("Js Master", "js-master.png", "https://ftgm-js-master.vercel.app/", "dev"),
+  T("Js Master", "js.png", "https://ftgm-js-master.vercel.app/", "dev"),
   T("Free Hosting", "free-hosting.png", "https://ftgm-hosting.pages.dev", "dev"),
   T("Temp Mail", "temp-mail.png", "t-mail.html", "other"),
   T("Live Channels", "live-channels.png", "live-tv.html", "other"),
