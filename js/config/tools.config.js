@@ -1,20 +1,3 @@
-/* =====================================================================
-   FTGM TOOLS  ·  TOOL REGISTRY
-   ---------------------------------------------------------------------
-   THIS IS THE ONLY FILE YOU EDIT TO ADD / REMOVE A TOOL.
-
-   Add a new tool  ->  copy one line, change the 4 values, save. Done.
-
-     T("Tool Name", "icon-name.png", "page.html", "other"),
-
-     1) "Tool Name"      = text under the icon
-     2) "icon-name.png"  = image file inside the  icons/  folder
-     3) "page.html"      = link (a local .html file OR a full https:// link)
-     4) "other"          = category: "dev" | "social" | "other"
-
-   If the icon file is missing, the FTGM logo is used automatically.
-   ===================================================================== */
-
 const T = (name, icon, url, category = "other") => ({ name, icon, url, category });
 
 const FTGM_TOOLS = [
