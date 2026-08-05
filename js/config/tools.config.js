@@ -5,7 +5,7 @@ const FTGM_TOOLS = [
   T("True Caller", "true-caller.png", "true-caller.html", "other"),
   T("Pak Sim Data", "pak-sim-data.png", "https://ftgmdb.pages.dev", "other"),
   T("Whatsapp BOT", "ftgm-bot.png", "https://ftgm-wa-bot.pages.dev/", "dev"),
-  T("Full Site Hacker", "full-site-hacker.png", "full-site-hack.html", "dev"),
+  T("FTGM HACKBAR", "ftgm-hackbar.png", "https://ftgm-hackbar.pages.dev/", "dev"),
   T("Js Master", "js.png", "https://ftgm-js-master.vercel.app/", "dev"),
   T("Free Hosting", "free-hosting.png", "https://ftgm-hosting.pages.dev", "dev"),
   T("Temp Mail", "temp-mail.png", "t-mail.html", "other"),
