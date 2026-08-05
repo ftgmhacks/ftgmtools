@@ -45,7 +45,7 @@ const FTGM_TOOLS = [
 ];
 
 /* Footer button link — "Get More Free Tools" (edit this single line) */
-const FTGM_MORE_TOOLS_LINK = "https://whatsapp.com/channel/0029VbAVaylCnA7pF6IP0R46";
+const FTGM_MORE_TOOLS_LINK = "https://whatsapp.com/channel/0029VbDQFi9KmCPUDQEwVW2W";
 
 /* --- do not edit below --------------------------------------------- */
 const FTGM_ICON_DIR = "icons/";
