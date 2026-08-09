@@ -1,0 +1,16 @@
+{
+  "name": "FTGM Tools - Official Toolkit",
+  "short_name": "FTGM Tools",
+  "description": "40+ free online tools: reels & video downloaders, background remover, temp mail, HTML editor, sim data, image tools and more.",
+  "start_url": "/",
+  "id": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050510",
+  "theme_color": "#00ffff",
+  "icons": [
+    { "src": "icons/ftgm-logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/ftgm-logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
