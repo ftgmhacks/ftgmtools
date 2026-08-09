@@ -21,7 +21,7 @@ const FTGM_TOOLS = [
   T("Quran Recitation", "quran-recitation.png", "quranpak.html", "other"),
   T("True Caller", "true-caller.png", "ftgm-caller.html", "other"),
   T("Pak Sim Data", "pak-sim-data.png", "https://ftgmdb.pages.dev", "other"),
-  T("Developer Store", "developer-store.png", "https://ftgm-source-codes.vercel.app", "dev"),
+  T("BOT", "ftgm-bot.png", "https://ftgm-wa-bot.pages.dev", "dev"),
   T("Full Site Hacker", "full-site-hacker.png", "full-site-hack.html", "dev"),
   T("Remove BG", "remove-bg.png", "bgremover.html", "other"),
   T("Free Hosting", "free-hosting.png", "https://ftgm-hosting.pages.dev", "dev"),
