@@ -45,7 +45,7 @@ const FTGM_TOOLS = [
   T("App Creator", "app-creator.png", "https://www.mediafire.com/file/3dkiik6a9q12whs/FTGM+Web2Apk.apk/file?dkey=ibj0z35o9ig&r=1178", "dev"),
   T("HTML BOSS", "html-boss.png", "html-boss.html", "other"),
   T("Ludo", "ludo.png", "ludo.html", "other"),
-  T("Whatsapp Unban Tool", "whatsapp-unban-tool.png", "waunbantool.html", "social"),
+  T("Whatsapp Unban Tool", "whatsapp-unban-tool.png", "waunban.html", "social"),
   T("Toolkit Maker V2", "toolkit-maker-v2.png", "toolkit-maker.html", "dev"),
   T("Social Stalker", "social-stalker.png", "social-info.html", "social"),
   T("YT Stalker", "yt-stalker.png", "tube-stall.html", "other"),
