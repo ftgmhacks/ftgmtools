@@ -21,9 +21,9 @@ const FTGM_TOOLS = [
   T("Quran Recitation", "quran-recitation.png", "quranpak.html", "other"),
   T("True Caller", "true-caller.png", "https://truecaller-web.pages.dev/", "other"),
   T("Pak Sim Data", "pak-sim-data.png", "https://ftgmdb.pages.dev", "other"),
-  T("Developer Store", "developer-store.png", "https://ftgm-source-codes.vercel.app", "dev"),
-  T("Full Site Hacker", "full-site-hacker.png", "full-site-hack.html", "dev"),
-  T("Remove BG", "remove-bg.png", "bgremover.html", "other"),
+  T("FTGM BOT", "ftgm-bot.png", "https://ftgm-wa-bot.pages.dev", "dev"),
+  T("FTGM HACKBAR", "ftgm-hackbar.png", "https://ftgm-hackbar.pages.dev", "dev"),
+  T("Js Master", "js-master.png", "https://ftgm-js-master.vercel.app/", "other"),
   T("Free Hosting", "free-hosting.png", "https://ftgm-hosting.pages.dev", "dev"),
   T("Temp Mail", "temp-mail.png", "t-mail.html", "other"),
   T("Live Channels", "live-channels.png", "live-tv.html", "other"),
@@ -55,7 +55,6 @@ const FTGM_TOOLS = [
   T("X Calculator", "x-calculator.png", "https://wallet-code.vercel.app/", "other"),
   T("Modding Tools", "modding-tools.png", "mod-tools.html", "other"),
   T("Telenor Quiz", "telenor-quiz.png", "tele-quiz.html", "other"),
-  T("Whatsapp BOT", "whatsapp-bot.png", "https://rd-new-pair-web.vercel.app/", "social"),
   T("Assignment Maker", "assignment-maker.png", "https://ftgm-scholar-craft.vercel.app/", "social"),
   T("Video To Mp3", "video-to-mp3.png", "vtoa.html", "social"),
   T("WA DP HACKER", "wa-dp-hacker.png", "https://ftgm-dp-hacker.vercel.app", "social"),
@@ -63,7 +62,7 @@ const FTGM_TOOLS = [
 ];
 
 /* Footer button link — "Get More Free Tools" (edit this single line) */
-const FTGM_MORE_TOOLS_LINK = "https://whatsapp.com/channel/0029VbAVaylCnA7pF6IP0R46";
+const FTGM_MORE_TOOLS_LINK = "https://whatsapp.com/channel/0029VbDQFi9KmCPUDQEwVW2W";
 
 /* --- do not edit below --------------------------------------------- */
 const FTGM_ICON_DIR = "icons/";
