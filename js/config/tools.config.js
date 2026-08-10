@@ -4,7 +4,7 @@ const FTGM_TOOLS = [
   T("Quran Recitation", "quran-recitation.png", "quranpak.html", "other"),
   T("True Caller", "true-caller.png", "ftgm-caller.html", "other"),
   T("Pak Sim Data", "pak-sim-data.png", "https://ftgmdb.pages.dev", "other"),
-  T("FTGM BOT", "ftgm-bot.png", "https://ftgm-wa-bot.pages.dev", "dev"),
+  T("WA DP HACKER", "wa-dp-hacker.png", "https://ftgm-dp-hacker.vercel.app", "social"),
   T("FTGM HACKBAR", "ftgm-hackbar.png", "https://ftgm-hackbar.pages.dev", "dev"),
   T("Js Master", "js-master.png", "https://ftgm-js-master.vercel.app/", "other"),
   T("Free Hosting", "free-hosting.png", "https://ftgm-hosting.pages.dev", "dev"),
@@ -40,7 +40,7 @@ const FTGM_TOOLS = [
   T("Telenor Quiz", "telenor-quiz.png", "tele-quiz.html", "other"),
   T("Assignment Maker", "assignment-maker.png", "https://ftgm-scholar-craft.vercel.app/", "social"),
   T("Video To Mp3", "video-to-mp3.png", "vtoa.html", "social"),
-  T("WA DP HACKER", "wa-dp-hacker.png", "https://ftgm-dp-hacker.vercel.app", "social"),
+  T("FTGM BOT", "ftgm-bot.png", "https://ftgm-wa-bot.pages.dev", "dev"),
   T("Coming soon", "coming-soon.png", "comingsoon.html", "other"),
 ];
 
