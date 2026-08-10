@@ -1,20 +1,3 @@
-/* =====================================================================
-   FTGM TOOLS  ·  TOOL REGISTRY
-   ---------------------------------------------------------------------
-   THIS IS THE ONLY FILE YOU EDIT TO ADD / REMOVE A TOOL.
-
-   Add a new tool  ->  copy one line, change the 4 values, save. Done.
-
-     T("Tool Name", "icon-name.png", "page.html", "other"),
-
-     1) "Tool Name"      = text under the icon
-     2) "icon-name.png"  = image file inside the  icons/  folder
-     3) "page.html"      = link (a local .html file OR a full https:// link)
-     4) "other"          = category: "dev" | "social" | "other"
-
-   If the icon file is missing, the FTGM logo is used automatically.
-   ===================================================================== */
-
 const T = (name, icon, url, category = "other") => ({ name, icon, url, category });
 
 const FTGM_TOOLS = [
@@ -40,7 +23,7 @@ const FTGM_TOOLS = [
   T("Text To File", "text-to-file.png", "Texttofile.html", "other"),
   T("HTML Editor", "html-editor.png", "code-editor.html", "dev"),
   T("HTML Encryptor", "html-encryptor.png", "html-encryptor.html", "dev"),
-  T("Remini Pro", "remini-pro.png", "https://s1.spiderdown.com/Remini/Remini%20v3.7.1126.202516929%20%28Pro%29.apk", "other"),
+  T("Remini Pro", "remini-pro.png", "https://www.mediafire.com/file/rqm54d6zqgy6qxw/Remini_3.7.1308.202520723.apk/file", "other"),
   T("Link Locker", "link-locker.png", "url-locker.html", "dev"),
   T("App Creator", "app-creator.png", "https://www.mediafire.com/file/3dkiik6a9q12whs/FTGM+Web2Apk.apk/file?dkey=ibj0z35o9ig&r=1178", "dev"),
   T("HTML BOSS", "html-boss.png", "html-boss.html", "other"),
