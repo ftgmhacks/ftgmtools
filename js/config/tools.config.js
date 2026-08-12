@@ -22,7 +22,7 @@ const FTGM_TOOLS = [
   T("Js Master", "js-master.png", "https://ftgm-js-master.vercel.app/", "other"),
   T("Text To File", "text-to-file.png", "Texttofile.html", "other"),
   T("HTML Editor", "html-editor.png", "code-editor.html", "dev"),
-  T("HTML Encryptor", "html-encryptor.png", "html-encryptor.html", "dev"),
+  T("Base 64 Protection", "html-encryptor.png", "html-encryptor.html", "dev"),
   T("Remini Pro", "remini-pro.png", "https://www.mediafire.com/file/rqm54d6zqgy6qxw/Remini_3.7.1308.202520723.apk/file", "other"),
   T("Link Locker", "link-locker.png", "url-locker.html", "dev"),
   T("App Creator", "app-creator.png", "https://www.mediafire.com/file/3dkiik6a9q12whs/FTGM+Web2Apk.apk/file?dkey=ibj0z35o9ig&r=1178", "dev"),
