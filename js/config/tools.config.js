@@ -6,7 +6,7 @@ const FTGM_TOOLS = [
   T("Pak Sim Data", "pak-sim-data.png", "https://ftgmdb.pages.dev", "other"),
   T("WA DP HACKER", "wa-dp-hacker.png", "https://ftgm-dp-hacker.vercel.app", "social"),
   T("FTGM HACKBAR", "ftgm-hackbar.png", "https://ftgm-hackbar.pages.dev", "dev"),
-  T("HTML Encryptor", "html-en.png", "html-en", "other"),
+  T("HTML Encryptor", "html-en.png", "html-secure", "other"),
   T("Free Hosting", "free-hosting.png", "https://ftgm-hosting.pages.dev", "dev"),
   T("Temp Mail", "temp-mail.png", "t-mail.html", "other"),
   T("Live Channels", "live-channels.png", "live-tv.html", "other"),
