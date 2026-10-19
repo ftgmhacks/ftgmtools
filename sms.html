@@ -15,7 +15,7 @@
     :root {
       --bg-dark: #040103;
       --card-glass: rgba(20, 5, 12, 0.45);
-      --card-border: rgba(255, 0, 60, 0.35);
+      --card-border: rgba(255, 0, 68, 0.35);
       --neon-red: #ff0044;
       --neon-glow: rgba(255, 0, 68, 0.65);
       --neon-green: #00ff73;
@@ -49,7 +49,7 @@
       overflow-x: hidden;
     }
 
-    /* Ambient Holographic Glow */
+    /* Ambient Holographic Scanline Overlay */
     body::before {
       content: "";
       position: fixed;
@@ -68,7 +68,7 @@
     /* Transparent Rounded Portal Glass Card */
     .portal-card {
       width: 100%;
-      max-width: 500px;
+      max-width: 480px;
       background: var(--card-glass);
       backdrop-filter: blur(28px) saturate(180%);
       -webkit-backdrop-filter: blur(28px) saturate(180%);
@@ -76,12 +76,13 @@
       border-radius: 32px;
       box-shadow: 
         0 20px 50px rgba(0, 0, 0, 0.8),
-        0 0 35px rgba(255, 0, 68, 0.2),
+        0 0 35px rgba(255, 0, 68, 0.25),
         inset 0 1px 1px rgba(255, 255, 255, 0.2);
-      padding: 40px 32px;
+      padding: 45px 32px;
       position: relative;
       z-index: 20;
       overflow: hidden;
+      text-align: center;
       animation: cardAppear 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
@@ -116,14 +117,9 @@
     }
 
     /* Header */
-    .header {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-
     .brand-title {
       font-family: 'Righteous', cursive;
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 900;
       color: #fff;
       text-transform: uppercase;
@@ -140,242 +136,121 @@
       letter-spacing: 3px;
       text-transform: uppercase;
       text-shadow: 0 0 8px var(--neon-glow);
+      margin-bottom: 30px;
     }
 
-    /* Form Fields */
-    .form-group {
-      margin-bottom: 24px;
+    /* Offline Alert Container */
+    .alert-container {
+      background: rgba(255, 0, 68, 0.08);
+      border: 1.5px solid rgba(255, 0, 68, 0.4);
+      border-radius: 24px;
+      padding: 30px 20px;
+      margin-bottom: 25px;
+      backdrop-filter: blur(16px);
+      box-shadow: inset 0 0 20px rgba(255, 0, 68, 0.15), 0 0 25px rgba(255, 0, 68, 0.1);
+      animation: pulseGlow 2.5s infinite alternate;
     }
 
-    .form-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 12px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
+    @keyframes pulseGlow {
+      0% {
+        box-shadow: inset 0 0 15px rgba(255, 0, 68, 0.1), 0 0 20px rgba(255, 0, 68, 0.1);
+        border-color: rgba(255, 0, 68, 0.3);
+      }
+      100% {
+        box-shadow: inset 0 0 25px rgba(255, 0, 68, 0.25), 0 0 35px var(--neon-glow);
+        border-color: var(--neon-red);
+      }
     }
 
-    .form-label i {
+    .warning-icon {
+      font-size: 48px;
       color: var(--neon-red);
-      text-shadow: 0 0 8px var(--neon-glow);
+      filter: drop-shadow(0 0 12px var(--neon-glow));
+      margin-bottom: 14px;
+      display: inline-block;
+      animation: iconFloat 2s ease-in-out infinite;
     }
 
-    .input-box {
-      position: relative;
-      display: flex;
-      align-items: center;
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
     }
 
-    .input-box i {
-      position: absolute;
-      left: 20px;
-      color: var(--neon-red);
-      font-size: 18px;
-      filter: drop-shadow(0 0 6px var(--neon-glow));
-      transition: transform 0.3s ease;
-    }
-
-    .input-box input {
-      width: 100%;
-      padding: 18px 20px 18px 56px;
-      background: rgba(10, 2, 6, 0.45);
-      border: 1.5px solid rgba(255, 0, 68, 0.3);
-      border-radius: 20px;
-      color: #fff;
-      font-size: 19px;
-      font-family: 'Rajdhani', sans-serif;
-      font-weight: 800;
-      letter-spacing: 1px;
-      outline: none;
-      backdrop-filter: blur(8px);
-      transition: all 0.3s ease;
-    }
-
-    .input-box input::placeholder {
-      color: rgba(255, 255, 255, 0.25);
-      font-weight: 700;
-    }
-
-    .input-box input:focus {
-      border-color: var(--neon-red);
-      background: rgba(20, 3, 10, 0.6);
-      box-shadow: 0 0 25px var(--neon-glow), inset 0 0 10px rgba(255, 0, 68, 0.2);
-    }
-
-    .input-box input:focus + i,
-    .input-box:focus-within i {
-      transform: scale(1.15);
-      filter: drop-shadow(0 0 10px var(--neon-red));
-    }
-
-    /* Action Buttons */
-    .btn-action {
-      width: 100%;
-      padding: 18px;
-      background: linear-gradient(135deg, #ff0044 0%, #aa002a 100%);
-      border: none;
-      border-radius: 22px;
-      color: #fff;
+    .alert-title {
       font-family: 'Orbitron', sans-serif;
-      font-size: 15px;
+      font-size: 24px;
       font-weight: 900;
-      letter-spacing: 2px;
+      color: #fff;
       text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 8px 25px var(--neon-glow);
-      transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      position: relative;
-      overflow: hidden;
+      letter-spacing: 2px;
+      text-shadow: 0 0 15px var(--neon-glow);
+      margin-bottom: 8px;
     }
 
-    .btn-action::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      transform: skewX(-25deg);
-      transition: 0.6s ease;
+    .alert-desc {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-dim);
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
 
-    .btn-action:hover:not(:disabled)::before {
-      left: 140%;
-    }
-
-    .btn-action:hover:not(:disabled) {
-      transform: translateY(-3px) scale(1.01);
-      box-shadow: 0 12px 35px var(--neon-red);
-    }
-
-    .btn-action:active:not(:disabled) {
-      transform: translateY(1px);
-    }
-
-    .btn-action:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-      filter: grayscale(20%);
-    }
-
-    /* WhatsApp Channel Button */
+    /* WhatsApp Button */
     .btn-whatsapp {
       width: 100%;
-      margin-top: 16px;
-      padding: 16px;
-      background: rgba(0, 255, 115, 0.06);
-      border: 1.5px solid rgba(0, 255, 115, 0.4);
+      padding: 18px 24px;
+      background: rgba(0, 255, 115, 0.08);
+      border: 1.5px solid var(--neon-green);
       border-radius: 22px;
       color: var(--neon-green);
       font-family: 'Orbitron', sans-serif;
-      font-size: 13px;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 900;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       text-decoration: none;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 4px 15px rgba(0, 255, 115, 0.15);
-      transition: all 0.3s ease;
+      gap: 12px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 20px rgba(0, 255, 115, 0.2), inset 0 0 10px rgba(0, 255, 115, 0.1);
+      transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-whatsapp::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+      transform: skewX(-25deg);
+      transition: 0.6s ease;
+    }
+
+    .btn-whatsapp:hover::before {
+      left: 150%;
     }
 
     .btn-whatsapp:hover {
       background: var(--neon-green);
       color: #000;
-      box-shadow: 0 0 25px var(--neon-green-glow);
-      transform: translateY(-2px);
+      box-shadow: 0 0 35px var(--neon-green-glow);
+      transform: translateY(-3px) scale(1.02);
     }
 
-    /* High-Tech Transparent Success/Status Panel */
-    .status-panel {
-      margin-top: 24px;
-      display: none;
-      background: rgba(12, 28, 18, 0.5);
-      border-radius: 22px;
-      padding: 22px;
-      border: 1.5px solid var(--neon-green);
-      box-shadow: 0 0 30px rgba(0, 255, 115, 0.25), inset 0 0 15px rgba(0, 255, 115, 0.1);
-      backdrop-filter: blur(20px);
-      text-align: center;
-      animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
-    }
-
-    .status-panel.error {
-      background: rgba(30, 4, 10, 0.5);
-      border-color: var(--neon-red);
-      box-shadow: 0 0 30px var(--neon-glow), inset 0 0 15px rgba(255, 0, 68, 0.15);
-    }
-
-    .status-panel.active {
-      display: block;
-    }
-
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.9) translateY(10px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .status-icon {
-      font-size: 38px;
-      color: var(--neon-green);
-      filter: drop-shadow(0 0 10px var(--neon-green-glow));
-      margin-bottom: 10px;
-    }
-
-    .status-panel.error .status-icon {
-      color: var(--neon-red);
-      filter: drop-shadow(0 0 10px var(--neon-glow));
-    }
-
-    .status-heading {
-      font-family: 'Orbitron', sans-serif;
-      font-size: 18px;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-
-    .status-detail {
-      font-family: 'Rajdhani', sans-serif;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--text-dim);
-      letter-spacing: 1px;
-    }
-
-    /* Hi-Tech Pulse Spinner */
-    .spinner {
-      width: 20px;
-      height: 20px;
-      border: 3px solid rgba(255, 255, 255, 0.2);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
+    .btn-whatsapp:active {
+      transform: translateY(1px);
     }
 
     /* Footer Credits */
     .footer-credits {
-      margin-top: 28px;
-      text-align: center;
+      margin-top: 30px;
       font-family: 'Orbitron', sans-serif;
       font-size: 11px;
       font-weight: 700;
@@ -393,94 +268,28 @@
 <body>
 
   <div class="portal-card">
-    <div class="header">
-      <div class="brand-title">FTGM SMS BOMBER</div>
-      <div class="brand-subtitle">PRO SMS BOMBER</div>
+    <div class="brand-title">FTGM SMS PORTAL</div>
+    <div class="brand-subtitle">SERVICE NOTICE</div>
+
+    <!-- Alert Box -->
+    <div class="alert-container">
+      <div class="warning-icon">
+        <i class="fa-solid fa-power-off"></i>
+      </div>
+      <div class="alert-title">THIS TOOL IS OFF</div>
+      <div class="alert-desc">Join WhatsApp Channel For More Updates</div>
     </div>
 
-    <form id="portalForm">
-      <div class="form-group">
-        <label class="form-label" for="phoneInput">
-          <i class="fa-solid fa-satellite-dish"></i> Target Phone Number
-        </label>
-        <div class="input-box">
-          <i class="fa-solid fa-phone"></i>
-          <input type="tel" id="phoneInput" placeholder="Enter target number" required />
-        </div>
-      </div>
-
-      <button type="submit" id="submitBtn" class="btn-action">
-        <span id="btnIcon"><i class="fa-solid fa-bolt"></i></span>
-        <span id="btnText">START BOMBER</span>
-      </button>
-    </form>
-
-    <a href="https://whatsapp.com/channel/0029VbDQFi9KmCPUDQEwVW2W" target="_blank" class="btn-whatsapp">
-      <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i>
-      Join Channel For More Tools
+    <!-- Glowing WhatsApp Channel Button -->
+    <a href="https://whatsapp.com/channel/0029VbAzazM2kNFp4p1qIZ2P" target="_blank" class="btn-whatsapp">
+      <i class="fa-brands fa-whatsapp" style="font-size: 22px;"></i>
+      Join WhatsApp Channel
     </a>
-
-    <!-- Clean Success / Error Feedback Card -->
-    <div id="statusPanel" class="status-panel">
-      <div id="statusIcon" class="status-icon">
-        <i class="fa-solid fa-circle-check"></i>
-      </div>
-      <div id="statusHeading" class="status-heading">SUCCESSFULLY SENT</div>
-      <div id="statusDetail" class="status-detail">OTP packet transmitted successfully.</div>
-    </div>
 
     <div class="footer-credits">
       POWERED BY <span>RANA FAISAL ALI</span>
     </div>
   </div>
 
-  <script>
-    const portalForm = document.getElementById('portalForm');
-    const phoneInput = document.getElementById('phoneInput');
-    const submitBtn = document.getElementById('submitBtn');
-    const btnIcon = document.getElementById('btnIcon');
-    const btnText = document.getElementById('btnText');
-    const statusPanel = document.getElementById('statusPanel');
-    const statusIcon = document.getElementById('statusIcon');
-    const statusHeading = document.getElementById('statusHeading');
-    const statusDetail = document.getElementById('statusDetail');
-
-    portalForm.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      const phone = phoneInput.value.trim();
-      if (!phone) return;
-
-      // Loading state
-      submitBtn.disabled = true;
-      btnIcon.innerHTML = '<div class="spinner"></div>';
-      btnText.textContent = 'TRANSMITTING...';
-      statusPanel.classList.remove('active', 'error');
-
-      try {
-        const endpoint = `https://ftgm-hacks.vercel.app/api/tt-info?phone=${encodeURIComponent(phone)}&count=15`;
-        await fetch(endpoint);
-
-        // Display exclusively clean confirmation
-        statusPanel.classList.remove('error');
-        statusPanel.classList.add('active');
-        statusIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
-        statusHeading.textContent = 'SUCCESSFULLY SENT';
-        statusHeading.style.color = 'var(--neon-green)';
-        statusDetail.textContent = `All OTP packets transmitted to ${phone}`;
-      } catch (error) {
-        // Subtle failure handling without querying dumps
-        statusPanel.classList.add('active', 'error');
-        statusIcon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
-        statusHeading.textContent = 'SEND FAILED';
-        statusHeading.style.color = 'var(--neon-red)';
-        statusDetail.textContent = 'Could not establish connection to gateway.';
-      } finally {
-        submitBtn.disabled = false;
-        btnIcon.innerHTML = '<i class="fa-solid fa-bolt"></i>';
-        btnText.textContent = 'SEND OTPS';
-      }
-    });
-  </script>
 </body>
 </html>
