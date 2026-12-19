@@ -13,7 +13,7 @@ const FTGM_TOOLS = [
   T("Web To Apk", "webtoapk.png", "https://ftgm-webtoapk.site.je", "dev"),
   T("FB Downloader", "fb-downloader.png", "fb-saver.html", "social"),
   T("Tiktok Downloader", "tiktok-downloader.png", "https://fff-tiksaver.vercel.app/", "social"),
-  T("CapCut Pro", "capcut-pro.png", "https://www.mediafire.com/file/s7lab4t2onr724k/CᴀᴘCᴜᴛ+V28+BY+FTGM+TOOLS.apk/file", "other"),
+  T("CapCut CC", "cc.png", "https://www.mediafire.com/file/pyf0my76b2s43m6/CapCut_Pro_By_ftgmtools.pages.dev_.apk/file", "other"),
   T("Capcut Saver", "capcut-saver.png", "cap-saver.html", "other"),
   T("Web Cloner", "web-cloner.png", "webcopper.html", "dev"),
   T("Thumbnail Saver", "thumbnail-saver.png", "thumbnail.html", "other"),
