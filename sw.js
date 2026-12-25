@@ -4,7 +4,7 @@
    - HTML navigations           -> network first, cached page as offline fallback
    - All other same-origin assets (icons, css, js, sounds, manifest) -> CACHE FIRST (fast, offline-ready)
    Existing caches are kept — nothing is cleared automatically. */
-const CACHE = "ftgm-tools-v3";
+const CACHE = "ftgm-tools-v10";
 const ASSETS = [
   "./",
   "./index.html",
@@ -62,18 +62,20 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // Everything else: cache-first for speed + full offline support.
+  // Everything else: cache-first from the active cache version.
   e.respondWith(
-    caches.match(req).then(
-      (hit) =>
-        hit ||
-        fetch(req).then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
-          }
-          return res;
-        })
+    caches.open(CACHE).then((c) =>
+      c.match(req).then(
+        (hit) =>
+          hit ||
+          fetch(req).then((res) => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              c.put(req, copy).catch(() => {});
+            }
+            return res;
+          })
+      )
     )
   );
 });

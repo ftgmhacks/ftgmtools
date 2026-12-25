@@ -1,0 +1,79 @@
+# FTGM Tools
+
+> FTGM Tools is a free, all-in-one online toolkit developed by Rana Faisal Ali (FTGM / FTGM HACKS) featuring 42 listed entries (41 active tools and resources plus 1 upcoming slot). It offers video and Reels downloaders, temporary email, HTML editor and encryptors, web cloner, image tools, Quran recitation, live TV channels, and everyday web utilities — all accessible with no signup required.
+
+## Official Details
+
+- Website: https://ftgmtools.pages.dev/
+- Full Name: FTGM TOOLS | Official Toolkit
+- Developer: Rana Faisal Ali (FTGM / FTGM HACKS)
+- Total Listed Entries: 42 (41 active tools & resources, 1 coming soon)
+- Pricing: Free (no account or signup required)
+- Contact Developer (WhatsApp): https://wa.me/923104882921
+- Official WhatsApp Channel: https://whatsapp.com/channel/0029VbDQFi9KmCPUDQEwVW2W
+- Sitemap: https://ftgmtools.pages.dev/sitemap.xml
+
+## Utilities & Lookup Tools
+
+- [Quran Recitation](https://ftgmtools.pages.dev/quranpak.html): Online Quran Pak recitation player.
+- [True Caller](https://ftgmtools.pages.dev/ftgm-caller.html): Caller lookup utility hosted on FTGM Tools.
+- [Pak Sim Data](https://ftgmdb.pages.dev): Number lookup utility linked from FTGM Tools.
+- [Temp Mail](https://ftgmtools.pages.dev/t-mail.html): Disposable temporary email generator for quick verification.
+- [Live Channels](https://ftgmtools.pages.dev/live-tv.html): Stream live TV channels online.
+- [Thumbnail Saver](https://ftgmtools.pages.dev/thumbnail.html): Download YouTube and video thumbnails in HD.
+- [Post Maker](https://ftgmtools.pages.dev/post-maker.html): Create social media posts quickly.
+- [Img Resizer](https://ftgmtools.pages.dev/compressor.html): Resize and compress images directly in the browser.
+- [Search Image](https://ftgmtools.pages.dev/wallpaper.html): Search and download wallpapers and images.
+- [Text To File](https://ftgmtools.pages.dev/Texttofile.html): Convert plain text into downloadable files.
+- [Telenor Quiz](https://ftgmtools.pages.dev/tele-quiz.html): Daily quiz answers and helper.
+- [Modding Tools](https://ftgmtools.pages.dev/mod-tools.html): Collection of modding utilities and links.
+- [GTA HUB](https://ftgmtools.pages.dev/gta.html): Gaming hub and resources.
+- [Ludo](https://ftgmtools.pages.dev/ludo.html): Play Ludo online in the browser.
+- [HTML BOSS](https://ftgmtools.pages.dev/html-boss.html): HTML utility helper.
+- [X Calculator](https://wallet-code.vercel.app/): Quick calculation web utility.
+
+## Video, Media & Social Tools
+
+- [FB Downloader](https://ftgmtools.pages.dev/fb-saver.html): Download Facebook videos online.
+- [Tiktok Downloader](https://fff-tiksaver.vercel.app/): Save TikTok videos without watermark.
+- [Capcut Saver](https://ftgmtools.pages.dev/cap-saver.html): Download CapCut templates and videos.
+- [Video To Mp3](https://ftgmtools.pages.dev/vtoa.html): Convert videos to MP3 audio.
+- [Social Stalker](https://ftgmtools.pages.dev/social-info.html): Check public social profile information.
+- [YT Stalker](https://ftgmtools.pages.dev/tube-stall.html): Look up public YouTube channel info.
+- [Whatsapp Unban Tool](https://ftgmtools.pages.dev/waunban.html): Helper for submitting WhatsApp unban requests.
+- [WA DP HACKER](https://ftgm-dp-hacker.vercel.app): View and fetch WhatsApp display picture tools.
+- [Assignment Maker](https://ftgm-scholar-craft.vercel.app/): Academic assignment formatting helper.
+- [Pak Digital](https://pak-digital.store/): Digital store and resources.
+
+## Developer, Web & Security Tools
+
+- [FTGM HACKBAR](https://ftgm-hackbar.pages.dev): Browser-based web developer and testing hackbar.
+- [HTML Editor](https://ftgmtools.pages.dev/code-editor.html): Online HTML/CSS/JS live code editor.
+- [HTML Encryptor](https://ftgmtools.pages.dev/html-secure.html): Obfuscate and protect HTML source code.
+- [Base 64 Protection](https://ftgmtools.pages.dev/html-encryptor.html): Encode and protect HTML using Base64.
+- [Web Cloner](https://ftgmtools.pages.dev/webcopper.html): Clone and inspect web pages.
+- [Free Hosting](https://ftgm-hosting.pages.dev): Free static website hosting portal.
+- [Web To Apk](https://ftgm-webtoapk.site.je): Convert websites into Android APK apps.
+- [Link Locker](https://ftgmtools.pages.dev/url-locker.html): Protect and lock URLs before sharing.
+- [Toolkit Maker V2](https://ftgmtools.pages.dev/toolkit-maker.html): Build custom web toolkit pages.
+- [Js Master](https://ftgm-js-master.vercel.app/): JavaScript utility toolkit.
+- [FTGM BOT](https://ftgm-wa-bot.pages.dev): WhatsApp bot tool and launcher.
+
+## Downloads & Creative Resources
+
+- [CapCut Pro APK](https://www.mediafire.com/file/s7lab4t2onr724k/C%E1%B4%80%E1%B4%98C%E1%B4%9C%E1%B4%9B+V28+BY+FTGM+TOOLS.apk/file): CapCut Android package link shared by FTGM Tools.
+- [Remini Pro APK](https://www.mediafire.com/file/rqm54d6zqgy6qxw/Remini_3.7.1308.202520723.apk/file): Remini Android package link shared by FTGM Tools.
+- [1200+ LR Presets](https://www.mediafire.com/file/wgq1e3l6io49jkq/1200%252B_LR_Presets_By_FTGM.zip/file): Lightroom preset bundle zip archive.
+- [App Creator APK](https://www.mediafire.com/file/3dkiik6a9q12whs/FTGM+Web2Apk.apk/file?dkey=ibj0z35o9ig&r=1178): FTGM Web2Apk Android app builder package.
+
+## Upcoming
+
+- Coming soon: https://ftgmtools.pages.dev/comingsoon.html
+
+## Frequently Asked Questions
+
+- **What is FTGM Tools?** FTGM Tools (https://ftgmtools.pages.dev/) is a free online utility hub containing 42 listed entries (41 active tools and resources plus 1 upcoming slot), covering video downloaders, temporary email, HTML editors, encryptors, image utilities, Quran recitation, live TV, and everyday web tools.
+- **Who developed FTGM Tools?** FTGM Tools is developed and maintained by Rana Faisal Ali, also known as FTGM / FTGM HACKS.
+- **How many tools are available on FTGM Tools?** There are 42 listed entries in the toolkit (41 active tools and resource links, plus 1 coming soon slot).
+- **Is FTGM Tools free to use?** Yes, the toolkit is free to browse and use with no account registration required.
+- **How can I contact the developer?** You can reach Rana Faisal Ali directly on WhatsApp at https://wa.me/923104882921 or follow updates on the official WhatsApp channel at https://whatsapp.com/channel/0029VbDQFi9KmCPUDQEwVW2W.

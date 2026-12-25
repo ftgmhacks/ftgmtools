@@ -55,7 +55,7 @@
   /* devtools open detection (window size + debugger timing) */
   var locked = false;
   function check() {
-    if (locked) return;
+    if (locked || window.top !== window.self) return;
     var sizeGap =
       window.outerWidth - window.innerWidth > 170 ||
       window.outerHeight - window.innerHeight > 170;
