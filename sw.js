@@ -4,14 +4,13 @@
    - HTML navigations           -> network first, cached page as offline fallback
    - All other same-origin assets (icons, css, js, sounds, manifest) -> CACHE FIRST (fast, offline-ready)
    Existing caches are kept — nothing is cleared automatically. */
-const CACHE = "ftgm-tools-v10";
+const CACHE = "ftgm-tools-v11";
 const ASSETS = [
   "./",
   "./index.html",
   "./css/style.css",
   "./js/app.js",
   "./js/pwa.js",
-  "./js/guard.js",
   "./js/firebase.js",
   "./icons/ftgm-logo.png",
   "./sounds/click.wav",

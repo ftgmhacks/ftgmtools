@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTGM CYBER PORTAL | FTGM CYBER DB 3</title>
+  <meta name="description" content="FTGM CYBER PORTAL (ftgmdb.pages.dev) — Dedicated FTGM CYBER DB 3 Intelligence &amp; Database Search Portal by FTGM." />
+  <meta name="keywords" content="FTGM CYBER PORTAL, ftgmdb.pages.dev, FTGM CYBER DB 3, Caller Intelligence, Phone Number Database Search" />
+  <meta name="author" content="Rana Faisal Ali (FTGM)" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#050706" />
+  <link rel="canonical" href="https://ftgmdb.pages.dev/" />
+
+  <link rel="icon" type="image/png" href="ftgmcyberportal.png" />
+  <link rel="shortcut icon" type="image/png" href="ftgmcyberportal.png" />
+  <link rel="apple-touch-icon" href="ftgmcyberportal.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ftgmdb.pages.dev/" />
+  <meta property="og:site_name" content="FTGM CYBER PORTAL" />
+  <meta property="og:title" content="FTGM CYBER PORTAL | FTGM CYBER DB 3" />
+  <meta property="og:description" content="Fast, clean, and dedicated FTGM CYBER DB 3 lookup portal at ftgmdb.pages.dev." />
+  <meta property="og:image" content="ftgmcyberportal.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --bg-canvas: #050706;
+      --bg-elevated: #0a0d0b;
+      --bg-card: rgba(14, 19, 16, 0.94);
+      --bg-card-hover: rgba(20, 28, 22, 0.98);
+
+      --parrot: #7cff00;
+      --parrot-bright: #a4ff42;
+      --parrot-deep: #48b800;
+      --parrot-dim: rgba(124, 255, 0, 0.14);
+
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --border-card: rgba(124, 255, 0, 0.16);
+      --border-parrot: rgba(124, 255, 0, 0.55);
+
+      --text-primary: #f4f7f5;
+      --text-secondary: #a1b0a7;
+      --text-muted: #6c7a72;
+      --text-on-parrot: #050706;
+
+      --danger: #ff4d6d;
+      --danger-soft: rgba(255, 77, 109, 0.12);
+      --danger-border: rgba(255, 77, 109, 0.35);
+
+      --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+      --font-body: "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+      --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      color-scheme: dark;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+    }
+
+    /* ---------- FTGM Tools Ambient Backdrop ---------- */
+    .ambient-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+      background: var(--bg-canvas);
+    }
+
+    .ambient-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(124, 255, 0, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 255, 0, 0.04) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 75% 55% at 50% 18%, #000 15%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 18%, #000 15%, transparent 100%);
+    }
+
+    .ambient-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(115px);
+      opacity: 0.34;
+    }
+
+    .ambient-glow-top {
+      width: 560px;
+      height: 360px;
+      top: -170px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: radial-gradient(circle, rgba(124, 255, 0, 0.28), transparent 70%);
+      animation: auraDrift 10s ease-in-out infinite alternate;
+    }
+
+    .ambient-glow-bottom {
+      width: 440px;
+      height: 300px;
+      bottom: -160px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(72, 184, 0, 0.2), transparent 72%);
+    }
+
+    @keyframes auraDrift {
+      0% { transform: translateX(-50%) translateY(0) scale(1); }
+      100% { transform: translateX(-50%) translateY(18px) scale(1.06); }
+    }
+
+    /* ---------- Minimal Sticky Topbar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(5, 7, 6, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-wordmark {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--border-card);
+    }
+
+    .brand-accent {
+      color: var(--parrot);
+    }
+
+    .topbar-node {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* ---------- Main Container ---------- */
+    .container {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 36px 18px 56px;
+      flex: 1;
+    }
+
+    /* ---------- Bold Animated Hero Section ---------- */
+    .hero-section {
+      background: linear-gradient(180deg, rgba(14, 19, 16, 0.94), rgba(8, 11, 9, 0.96));
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 40px 26px 34px;
+      text-align: center;
+      box-shadow:
+        inset 0 1px 0 rgba(124, 255, 0, 0.14),
+        0 24px 56px rgba(0, 0, 0, 0.6);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeUp 0.5s var(--ease-settle);
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--parrot), var(--parrot-bright), transparent);
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 6vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .title-word-1 {
+      color: var(--text-primary);
+    }
+
+    .title-word-2 {
+      background: linear-gradient(135deg, var(--parrot) 0%, var(--parrot-bright) 55%, #d6ff8a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 22px rgba(124, 255, 0, 0.25));
+    }
+
+    .title-bar {
+      width: 64px;
+      height: 4px;
+      margin: 0 auto 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, var(--parrot), transparent);
+    }
+
+    .hero-subtitle {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      max-width: 500px;
+      margin: 0 auto 26px;
+    }
+
+    .hero-subtitle strong {
+      color: var(--parrot-bright);
+      font-weight: 700;
+    }
+
+    /* ---------- Search Bar ---------- */
+    .search-wrapper {
+      max-width: 690px;
+      margin: 0 auto;
+    }
+
+    .search-card {
+      background: rgba(5, 7, 6, 0.88);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 8px;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .search-card:focus-within {
+      border-color: var(--parrot);
+      box-shadow: 0 0 0 3px rgba(124, 255, 0, 0.14), 0 12px 30px rgba(124, 255, 0, 0.12);
+    }
+
+    .search-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cc-wrap {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 0 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      height: 54px;
+      flex-shrink: 0;
+    }
+
+    .cc-wrap i {
+      color: var(--parrot);
+      font-size: 14px;
+    }
+
+    .cc-select {
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .cc-select option {
+      background: #0a0d0b;
+      color: var(--text-primary);
+    }
+
+    .input-box-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: rgba(14, 19, 16, 0.85);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 0 10px 0 12px;
+      height: 54px;
+      min-width: 0;
+    }
+
+    .input-box-wrap i.prefix-icon {
+      color: var(--parrot);
+      font-size: 14px;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      outline: none;
+      min-width: 0;
+      height: 100%;
+      letter-spacing: 0.02em;
+    }
+
+    .search-input::placeholder {
+      font-family: var(--font-body);
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0;
+    }
+
+    .mini-input-btn {
+      background: rgba(124, 255, 0, 0.08);
+      border: 1px solid var(--border-card);
+      color: var(--parrot);
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      margin-left: 6px;
+      flex-shrink: 0;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .mini-input-btn:hover {
+      background: var(--parrot);
+      color: var(--text-on-parrot);
+      border-color: var(--parrot);
+    }
+
+    .clear-btn {
+      display: none;
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .clear-btn:hover {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .btn-search {
+      height: 54px;
+      padding: 0 24px;
+      background: var(--parrot);
+      color: var(--text-on-parrot);
+      border: 1px solid var(--parrot);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
+      box-shadow: 0 8px 22px rgba(124, 255, 0, 0.24);
+      transition: transform 180ms var(--ease-settle), background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .btn-search:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--parrot-bright);
+      border-color: var(--parrot-bright);
+      box-shadow: 0 12px 28px rgba(124, 255, 0, 0.34);
+    }
+
+    .btn-search:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn-search:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .error-text {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--danger);
+      margin-top: 10px;
+      font-weight: 700;
+      min-height: 20px;
+    }
+
+    /* ---------- Loading State ---------- */
+    .loading-box {
+      display: none;
+      max-width: 520px;
+      margin: 0 auto 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 42px 20px 34px;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.5);
+    }
+
+    .loading-box.active {
+      display: block;
+      animation: fadeUp 0.3s var(--ease-settle);
+    }
+
+    .loader-orbit {
+      position: relative;
+      width: 108px;
+      height: 108px;
+      margin: 0 auto 22px;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 2.5px dashed rgba(124, 255, 0, 0.45);
+      animation: spin 4.2s linear infinite;
+    }
+
+    .orbit-ring-inner {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      border-top-color: var(--parrot);
+      border-right-color: var(--parrot-deep);
+      animation: spinReverse 1.5s linear infinite;
+    }
+
+    .orbit-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: var(--parrot);
+      text-shadow: 0 0 20px rgba(124, 255, 0, 0.55);
+    }
+
+    .loading-label {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .loading-sub {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* ---------- Not Found State ---------- */
+    .not-found-box {
+      display: none;
+      max-width: 540px;
+      margin: 0 auto 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+    }
+
+    .not-found-box.active {
+      display: block;
+      animation: fadeUp 0.35s var(--ease-settle);
+    }
+
+    .nf-icon-badge {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .not-found-box h2 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--danger);
+      margin-bottom: 8px;
+    }
+
+    .not-found-box p {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Results Dashboard ---------- */
+    .results-wrap {
+      display: none;
+    }
+
+    .results-wrap.active {
+      display: block;
+      animation: fadeUp 0.4s var(--ease-settle);
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .query-badge {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .section-plain-logo {
+      height: 28px;
+      width: auto;
+      max-width: 64px;
+      object-fit: contain;
+      display: block;
+      border-radius: 7px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    .target-pill {
+      background: var(--parrot-dim);
+      border: 1px solid var(--border-parrot);
+      color: var(--parrot-bright);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .action-btns-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-action-top {
+      min-height: 40px;
+      padding: 8px 16px;
+      background: transparent;
+      color: var(--parrot);
+      border: 1px solid var(--border-parrot);
+      border-radius: 10px;
+      font-family: var(--font-body);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 160ms var(--ease-settle), background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-action-top:hover:not(:disabled) {
+      transform: translateY(-1px);
+      background: rgba(124, 255, 0, 0.1);
+      color: var(--parrot-bright);
+      border-color: var(--parrot-bright);
+    }
+
+    .btn-action-top.png-btn {
+      background: var(--parrot);
+      border-color: var(--parrot);
+      color: var(--text-on-parrot);
+      box-shadow: 0 6px 18px rgba(124, 255, 0, 0.22);
+    }
+
+    .btn-action-top.png-btn:hover:not(:disabled) {
+      background: var(--parrot-bright);
+      border-color: var(--parrot-bright);
+      color: var(--text-on-parrot);
+    }
+
+    .btn-action-top:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* ---------- Capture Card ---------- */
+    .capture-wrapper {
+      background: var(--bg-canvas);
+      border-radius: var(--radius-lg);
+      padding: 4px;
+    }
+
+    .result-card {
+      background: linear-gradient(165deg, rgba(16, 23, 18, 0.98), rgba(7, 10, 8, 0.99));
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px 16px;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        inset 0 1px 0 rgba(124, 255, 0, 0.14),
+        0 24px 54px rgba(0, 0, 0, 0.58);
+    }
+
+    .result-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--parrot-deep), var(--parrot), var(--parrot-bright), var(--parrot-deep));
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .card-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card-title-clean {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-primary);
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .verified-badge-icon {
+      color: var(--parrot);
+      font-size: 17px;
+    }
+
+    .db-meta {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .btn-copy-card {
+      padding: 7px 14px;
+      background: transparent;
+      border: 1px solid var(--border-card);
+      border-radius: 9px;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--parrot);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-copy-card:hover {
+      background: var(--parrot);
+      color: var(--text-on-parrot);
+      border-color: var(--parrot);
+    }
+
+    /* Network Banner */
+    .network-badge-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: rgba(124, 255, 0, 0.07);
+      border: 1px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .network-info-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--parrot-bright);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .network-png {
+      height: 28px;
+      width: auto;
+      max-width: 76px;
+      object-fit: contain;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 2px 6px;
+    }
+
+    /* Data Grid */
+    .fields-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+
+    .field-row:hover {
+      border-color: var(--border-parrot);
+      background: var(--bg-card-hover);
+    }
+
+    .field-content {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .field-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .field-label i {
+      color: var(--parrot);
+    }
+
+    .field-val {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .field-val.na {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .field-val a {
+      color: var(--parrot);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(124, 255, 0, 0.5);
+    }
+
+    .field-val a:hover {
+      color: var(--parrot-bright);
+      border-bottom-style: solid;
+    }
+
+    .btn-copy-item {
+      background: rgba(5, 7, 6, 0.75);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+
+    .btn-copy-item:hover {
+      background: var(--parrot);
+      color: var(--text-on-parrot);
+      border-color: var(--parrot);
+    }
+
+    .record-block {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(124, 255, 0, 0.22);
+    }
+
+    .record-block:first-child {
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .record-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-on-parrot);
+      background: var(--parrot);
+      padding: 4px 11px;
+      border-radius: 7px;
+      margin-bottom: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .card-watermark {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* ---------- Wavy Footer (matches FTGM TOOLS) ---------- */
+    .wavy-footer {
+      width: 100%;
+      margin-top: 16px;
+      background: linear-gradient(180deg, #090e0b 0%, #050706 100%);
+      text-align: center;
+    }
+
+    .wave-divider {
+      width: 100%;
+      height: clamp(46px, 7vw, 82px);
+      background: var(--bg-canvas);
+      line-height: 0;
+      overflow: hidden;
+    }
+
+    .wave-svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .wave-layer-back {
+      fill: rgba(124, 255, 0, 0.08);
+    }
+
+    .wave-layer-front {
+      fill: #090e0b;
+    }
+
+    .wave-crest-line {
+      fill: none;
+      stroke: rgba(124, 255, 0, 0.42);
+      stroke-width: 1.8;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .footer-inner {
+      padding: 18px 16px 28px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .social-icon-only {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      text-decoration: none;
+      color: var(--parrot);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-card);
+      transition: transform 180ms var(--ease-settle), background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .social-icon-only:hover {
+      transform: translateY(-3px);
+      background: var(--parrot);
+      color: var(--text-on-parrot);
+      border-color: var(--parrot);
+      box-shadow: 0 8px 20px rgba(124, 255, 0, 0.25);
+    }
+
+    /* ---------- Non-blocking Toast ---------- */
+    .ftgm-toast {
+      position: fixed;
+      top: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 9999;
+      padding: 11px 18px;
+      border-radius: 12px;
+      background: #0a0f0c;
+      border: 1px solid var(--border-parrot);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 220ms var(--ease-settle), opacity 200ms ease;
+    }
+
+    .ftgm-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes spinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 12px 40px;
+      }
+      .hero-section {
+        padding: 28px 16px 24px;
+      }
+      .search-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .btn-search {
+        width: 100%;
+      }
+      .top-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .action-btns-group {
+        width: 100%;
+      }
+      .btn-action-top {
+        flex: 1;
+        justify-content: center;
+      }
+      .fields-grid {
+        grid-template-columns: 1fr;
+      }
+      .topbar-node {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-glow ambient-glow-top"></div>
+    <div class="ambient-glow ambient-glow-bottom"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="https://ftgmdb.pages.dev/" class="brand-wordmark" aria-label="FTGM Cyber Portal">
+        <img src="ftgmcyberportal.png" alt="FTGM" class="brand-logo" onerror="this.style.display='none'" />
+        <span>FTGM</span><span class="brand-accent">CYBER PORTAL</span>
+      </a>
+      <span class="topbar-node">FTGM CYBER DB 3</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-section">
+      <h1 class="hero-title">
+        <span class="title-word-1">FTGM</span>
+        <span class="title-word-2">CYBER PORTAL</span>
+      </h1>
+      <div class="title-bar" aria-hidden="true"></div>
+      <p class="hero-subtitle">Dedicated <strong>FTGM CYBER DB 3</strong> Intelligence Search</p>
+
+      <div class="search-wrapper">
+        <form id="searchForm" class="search-card" novalidate>
+          <div class="search-row">
+            <div class="cc-wrap">
+              <i class="fa-solid fa-globe" aria-hidden="true"></i>
+              <select id="countryCode" class="cc-select" aria-label="Country Code">
+                <option value="92" selected>+92</option>
+                <option value="91">+91</option>
+                <option value="1">+1</option>
+                <option value="44">+44</option>
+                <option value="971">+971</option>
+                <option value="966">+966</option>
+              </select>
+            </div>
+
+            <div class="input-box-wrap">
+              <i class="fa-solid fa-magnifying-glass prefix-icon" aria-hidden="true"></i>
+              <input
+                type="tel"
+                id="searchInput"
+                class="search-input"
+                placeholder="Enter 10-digit mobile (3034992121) or 13-digit CNIC..."
+                autocomplete="off"
+                inputmode="numeric"
+                maxlength="15"
+              />
+              <button type="button" id="pasteBtn" class="mini-input-btn" title="Paste" aria-label="Paste">
+                <i class="fa-solid fa-paste" aria-hidden="true"></i>
+              </button>
+              <button type="button" id="clearBtn" class="mini-input-btn clear-btn" title="Clear" aria-label="Clear">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <button type="submit" id="startSearchBtn" class="btn-search">
+              <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+              <span>SEARCH DB 3</span>
+            </button>
+          </div>
+        </form>
+        <div id="validationError" class="error-text" role="alert"></div>
+      </div>
+    </section>
+
+    <div id="loadingBox" class="loading-box" aria-live="polite">
+      <div class="loader-orbit">
+        <div class="orbit-ring"></div>
+        <div class="orbit-ring-inner"></div>
+        <div class="orbit-center">
+          <i class="fa-solid fa-database" aria-hidden="true"></i>
+        </div>
+      </div>
+      <div class="loading-label">Querying FTGM CYBER DB 3...</div>
+      <div class="loading-sub">Fetching verified records from ftgmdb.pages.dev</div>
+    </div>
+
+    <section id="notFoundBox" class="not-found-box" aria-live="polite">
+      <div class="nf-icon-badge">
+        <i class="fa-solid fa-database" aria-hidden="true"></i>
+      </div>
+      <h2>NO RECORD FOUND</h2>
+      <p>No intelligence record was returned from FTGM CYBER DB 3 for this query. Please verify the number or try again shortly.</p>
+    </section>
+
+    <section id="resultsWrap" class="results-wrap" aria-live="polite">
+      <div class="top-bar">
+        <div class="query-badge">
+          <img src="ftgmcyberportal.png" alt="FTGM" class="section-plain-logo" onerror="this.style.display='none'" />
+          <span>Target Query:</span>
+          <span class="target-pill" id="targetLabel">-</span>
+        </div>
+        <div class="action-btns-group">
+          <button type="button" id="savePngBtn" class="btn-action-top png-btn">
+            <i class="fa-solid fa-image" aria-hidden="true"></i> Save PNG
+          </button>
+          <button type="button" id="copyAllBtn" class="btn-action-top">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i> Copy All
+          </button>
+        </div>
+      </div>
+
+      <div class="capture-wrapper" id="captureArea">
+        <div class="result-card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <img src="ftgmcyberportal.png" alt="FTGM CYBER DB 3" class="section-plain-logo" onerror="this.style.display='none'" />
+              <span class="card-title-clean">
+                <span>FTGM CYBER DB 3</span>
+                <i class="fa-solid fa-circle-check verified-badge-icon" title="Verified" aria-hidden="true"></i>
+              </span>
+              <span class="db-meta">Active Result</span>
+            </div>
+            <button type="button" class="btn-copy-card" id="copyCardBtn">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i> Copy
+            </button>
+          </div>
+
+          <div id="networkBannerSlot"></div>
+          <div id="secApi3"></div>
+
+          <div class="card-watermark">Verified Record From ftgmdb.pages.dev &bull; FTGM CYBER DB 3</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wavy-footer">
+    <div class="wave-divider" aria-hidden="true">
+      <svg class="wave-svg" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <path class="wave-layer-back" d="M0,64 C240,118 480,10 720,60 C960,110 1200,14 1440,58 L1440,120 L0,120 Z"></path>
+        <path class="wave-layer-front" d="M0,78 C220,26 460,116 740,72 C1020,28 1240,104 1440,66 L1440,120 L0,120 Z"></path>
+        <path class="wave-crest-line" d="M0,78 C220,26 460,116 740,72 C1020,28 1240,104 1440,66"></path>
+      </svg>
+    </div>
+    <div class="footer-inner">
+      <div class="footer-socials">
+        <a href="https://youtube.com/@ftgmtech?si=uhVG51G2UNOElHku" target="_blank" rel="noopener noreferrer" class="social-icon-only" aria-label="YouTube">
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+        </a>
+        <a href="https://whatsapp.com/channel/0029VbDQFi9KmCPUDQEwVW2W" target="_blank" rel="noopener noreferrer" class="social-icon-only" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+        </a>
+        <a href="https://t.me/FTGMHACKS" target="_blank" rel="noopener noreferrer" class="social-icon-only" aria-label="Telegram">
+          <i class="fa-brands fa-telegram" aria-hidden="true"></i>
+        </a>
+      </div>
+      <div>&copy; 2026 FTGM CYBER PORTAL &mdash; FTGM CYBER DB 3 | ftgmdb.pages.dev</div>
+    </div>
+  </footer>
+
+  <div id="ftgmToast" class="ftgm-toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const searchForm = document.getElementById('searchForm');
+      const countryCode = document.getElementById('countryCode');
+      const searchInput = document.getElementById('searchInput');
+      const pasteBtn = document.getElementById('pasteBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const startSearchBtn = document.getElementById('startSearchBtn');
+      const validationError = document.getElementById('validationError');
+      const loadingBox = document.getElementById('loadingBox');
+      const notFoundBox = document.getElementById('notFoundBox');
+      const resultsWrap = document.getElementById('resultsWrap');
+      const targetLabel = document.getElementById('targetLabel');
+      const copyAllBtn = document.getElementById('copyAllBtn');
+      const copyCardBtn = document.getElementById('copyCardBtn');
+      const savePngBtn = document.getElementById('savePngBtn');
+      const captureArea = document.getElementById('captureArea');
+      const networkBannerSlot = document.getElementById('networkBannerSlot');
+      const secApi3 = document.getElementById('secApi3');
+      const toastEl = document.getElementById('ftgmToast');
+
+      let busy = false;
+      let savedReport = { target: '', text: '' };
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { toastEl.classList.remove('show'); }, 2600);
+      }
+
+      function detectNetworkByPrefix(digits, cc) {
+        if (cc !== '92' || digits.length !== 10) {
+          return { name: 'Telecom Network', logo: null };
+        }
+        const prefix = digits.slice(0, 3);
+        const jazzCodes = ['300','301','302','303','304','305','306','307','308','309','320','321','322','323','324','325','326','327','328','329'];
+        const zongCodes = ['310','311','312','313','314','315','316','317','318','319'];
+        const ufoneCodes = ['330','331','332','333','334','335','336','337','338','339'];
+        const telenorCodes = ['340','341','342','343','344','345','346','347','348','349'];
+
+        if (jazzCodes.includes(prefix)) return { name: 'Jazz / Warid', logo: 'jazz.png' };
+        if (zongCodes.includes(prefix)) return { name: 'Zong 4G', logo: 'zong.png' };
+        if (ufoneCodes.includes(prefix)) return { name: 'Ufone 4G', logo: 'ufone.png' };
+        if (telenorCodes.includes(prefix)) return { name: 'Telenor', logo: 'telenor.png' };
+        if (prefix === '355') return { name: 'SCOM', logo: 'scom.png' };
+        if (prefix === '370') return { name: 'ONIC', logo: 'onic.png' };
+        return { name: 'Pakistan Network', logo: null };
+      }
+
+      function cleanDigits(val) {
+        let d = String(val || '').replace(/\D/g, '');
+        const cc = countryCode.value;
+        if (cc === '92' && d.startsWith('92') && d.length === 12) {
+          d = d.slice(2);
+        }
+        if (d.startsWith('0') && d.length <= 11) {
+          d = d.replace(/^0+/, '');
+        }
+        return d;
+      }
+
+      searchInput.addEventListener('input', () => {
+        validationError.textContent = '';
+        const cleaned = cleanDigits(searchInput.value);
+        searchInput.value = cleaned;
+        clearBtn.style.display = cleaned.length > 0 ? 'inline-flex' : 'none';
+      });
+
+      pasteBtn.addEventListener('click', async () => {
+        try {
+          const clip = await navigator.clipboard.readText();
+          if (clip) {
+            const cleaned = cleanDigits(clip);
+            searchInput.value = cleaned;
+            clearBtn.style.display = cleaned.length > 0 ? 'inline-flex' : 'none';
+            validationError.textContent = '';
+          }
+        } catch {
+          searchInput.focus();
+        }
+      });
+
+      clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        clearBtn.style.display = 'none';
+        validationError.textContent = '';
+        searchInput.focus();
+      });
+
+      function copyText(txt, btnEl) {
+        if (!txt || txt === 'Not Available') return;
+        const done = () => {
+          showToast('Copied to clipboard');
+          if (btnEl) {
+            const old = btnEl.innerHTML;
+            btnEl.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+            setTimeout(() => { btnEl.innerHTML = old; }, 1200);
+          }
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(txt).then(done).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); done(); } catch {}
+          document.body.removeChild(ta);
+        }
+      }
+
+      savePngBtn.addEventListener('click', async () => {
+        if (typeof html2canvas === 'undefined') {
+          showToast('PNG library is still loading. Please try again.');
+          return;
+        }
+        const oldHtml = savePngBtn.innerHTML;
+        savePngBtn.disabled = true;
+        savePngBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i> Saving...';
+
+        try {
+          const canvas = await html2canvas(captureArea, {
+            backgroundColor: '#050706',
+            scale: 2,
+            useCORS: true
+          });
+          const link = document.createElement('a');
+          const cleanTarget = (savedReport.target || 'result').replace(/[^a-zA-Z0-9]/g, '_');
+          link.download = `FTGM_CYBER_DB3_${cleanTarget}.png`;
+          link.href = canvas.toDataURL('image/png');
+          link.click();
+          showToast('PNG saved successfully');
+        } catch {
+          showToast('Unable to generate PNG image.');
+        } finally {
+          savePngBtn.disabled = false;
+          savePngBtn.innerHTML = oldHtml;
+        }
+      });
+
+      function fmt(v) {
+        if (v === null || v === undefined) return 'Not Available';
+        if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+        if (typeof v === 'object') return JSON.stringify(v);
+        const s = String(v).trim();
+        if (!s || s.toLowerCase() === 'null' || s.toLowerCase() === 'undefined') return 'Not Available';
+        return s;
+      }
+
+      function esc(s) {
+        return String(s)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatKeyLabel(key) {
+        return String(key)
+          .replace(/[_-]+/g, ' ')
+          .replace(/([a-z])([A-Z])/g, '$1 $2')
+          .replace(/\b\w/g, ch => ch.toUpperCase())
+          .trim();
+      }
+
+      function getIconForField(label) {
+        const l = label.toLowerCase();
+        if (l.includes('name')) return 'fa-solid fa-user-tie';
+        if (l.includes('mobile') || l.includes('number') || l.includes('phone')) return 'fa-solid fa-phone-volume';
+        if (l.includes('cnic') || l.includes('nic')) return 'fa-solid fa-id-card';
+        if (l.includes('address') || l.includes('location') || l.includes('city')) return 'fa-solid fa-location-dot';
+        if (l.includes('status')) return 'fa-solid fa-signal';
+        if (l.includes('website') || l.includes('url')) return 'fa-solid fa-globe';
+        if (l.includes('developer') || l.includes('contact')) return 'fa-solid fa-code';
+        return 'fa-solid fa-circle-dot';
+      }
+
+      function rowHtml(label, val, isLink = false) {
+        const text = fmt(val);
+        const isNa = text === 'Not Available';
+        const safe = esc(text);
+        const iconClass = getIconForField(label);
+        let valHtml = safe;
+        if (!isNa && isLink && /^https?:\/\//i.test(text)) {
+          valHtml = `<a href="${safe}" target="_blank" rel="noopener noreferrer">${safe}</a>`;
+        }
+        return `
+          <div class="field-row">
+            <div class="field-content">
+              <div class="field-label"><i class="${iconClass}" aria-hidden="true"></i> ${esc(label)}</div>
+              <div class="field-val ${isNa ? 'na' : ''}">${valHtml}</div>
+            </div>
+            <button type="button" class="btn-copy-item" data-copy="${safe}" title="Copy" aria-label="Copy ${esc(label)}">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+            </button>
+          </div>
+        `;
+      }
+
+      function renderDynamicPayload(payload) {
+        if (!payload || typeof payload !== 'object') {
+          return {
+            html: `<div class="fields-grid">${rowHtml('Response Status', 'Not Available')}</div>`,
+            text: 'Response Status: Not Available'
+          };
+        }
+
+        const lines = [];
+
+        const buildSection = (node, prefix = '') => {
+          if (Array.isArray(node)) {
+            if (node.length === 0) {
+              lines.push(`${prefix || 'Records'}: Not Available`);
+              return `<div class="fields-grid">${rowHtml(prefix || 'Records', 'Not Available')}</div>`;
+            }
+            return node.map((item, idx) => {
+              if (item && typeof item === 'object') {
+                lines.push(`[Record #${idx + 1}]`);
+                return `
+                  <div class="record-block">
+                    <div class="record-tag"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Record #${idx + 1}</div>
+                    ${buildSection(item, '')}
+                  </div>
+                `;
+              }
+              const lbl = prefix ? `${prefix} #${idx + 1}` : `Item #${idx + 1}`;
+              lines.push(`${lbl}: ${fmt(item)}`);
+              return `<div class="fields-grid">${rowHtml(lbl, item)}</div>`;
+            }).join('');
+          }
+
+          const flatRows = [];
+          const nestedBlocks = [];
+
+          for (const [k, v] of Object.entries(node)) {
+            const label = formatKeyLabel(k);
+            if (v !== null && typeof v === 'object') {
+              nestedBlocks.push(buildSection(v, label));
+            } else {
+              const isUrl = typeof v === 'string' && /^https?:\/\//i.test(v.trim());
+              flatRows.push(rowHtml(label, v, isUrl));
+              lines.push(`${label}: ${fmt(v)}`);
+            }
+          }
+
+          let out = '';
+          if (flatRows.length > 0) {
+            out += `<div class="fields-grid">${flatRows.join('')}</div>`;
+          }
+          if (nestedBlocks.length > 0) {
+            out += nestedBlocks.join('');
+          }
+          return out;
+        };
+
+        const html = buildSection(payload) || `<div class="fields-grid">${rowHtml('Response Status', 'Not Available')}</div>`;
+        return { html, text: lines.join('\n') };
+      }
+
+      function hasUsefulInfo(api3) {
+        const ignore = [
+          'status', 'searchstatus', 'query', 'querynumber', 'number',
+          'cached', 'cachedstatus', 'stale', 'stalestatus',
+          'developer', 'mainwebsite', 'website', 'contact', 'message', 'success', 'error'
+        ];
+        const check = (node) => {
+          if (!node || typeof node !== 'object') return false;
+          for (const [k, v] of Object.entries(node)) {
+            const nk = k.toLowerCase().replace(/[^a-z0-9]/g, '');
+            if (ignore.includes(nk)) continue;
+            if (Array.isArray(v)) {
+              if (v.some(item => check(item))) return true;
+            } else if (v && typeof v === 'object') {
+              if (check(v)) return true;
+            } else if (v !== null && v !== undefined) {
+              const s = String(v).trim().toLowerCase();
+              if (s && !['null', 'undefined', 'not available', 'not found', 'n/a', 'none', 'false', '0', 'failed', 'no record found'].includes(s)) {
+                return true;
+              }
+            }
+          }
+          return false;
+        };
+        return check(api3);
+      }
+
+      function renderUI(targetText, networkInfo, a3Raw) {
+        networkBannerSlot.innerHTML = networkInfo && networkInfo.name
+          ? `<div class="network-badge-bar">
+               <div class="network-info-left">
+                 <i class="fa-solid fa-tower-cell" aria-hidden="true"></i>
+                 <span>${esc(networkInfo.name)}</span>
+               </div>
+               ${networkInfo.logo ? `<img src="${esc(networkInfo.logo)}" alt="${esc(networkInfo.name)}" class="network-png" onerror="this.style.display='none'" />` : ''}
+             </div>`
+          : '';
+
+        const rendered = renderDynamicPayload(a3Raw);
+        secApi3.innerHTML = rendered.html;
+
+        savedReport = {
+          target: targetText,
+          text: rendered.text
+        };
+
+        targetLabel.textContent = targetText;
+        resultsWrap.classList.add('active');
+      }
+
+      document.addEventListener('click', (e) => {
+        const itemBtn = e.target.closest('.btn-copy-item');
+        if (itemBtn) {
+          copyText(itemBtn.getAttribute('data-copy'), itemBtn);
+        }
+      });
+
+      copyCardBtn.addEventListener('click', () => {
+        if (savedReport.text) copyText(savedReport.text, copyCardBtn);
+      });
+
+      copyAllBtn.addEventListener('click', () => {
+        if (!savedReport.target) return;
+        const all = [
+          `FTGM CYBER PORTAL - ${savedReport.target}`,
+          `Record From ftgmdb.pages.dev`,
+          ``,
+          `[FTGM CYBER DB 3]`,
+          savedReport.text
+        ].join('\n');
+        copyText(all, copyAllBtn);
+      });
+
+      async function tryDirectJson(url, timeoutMs = 13000) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timer);
+          if (!res.ok) return null;
+          const text = await res.text();
+          return JSON.parse(text);
+        } catch {
+          clearTimeout(timer);
+          return null;
+        }
+      }
+
+      async function fetchJsonSmart(url) {
+        const direct = await tryDirectJson(url, 13000);
+        if (direct && typeof direct === 'object') return direct;
+
+        const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+        const proxied = await tryDirectJson(proxyUrl, 15000);
+        if (proxied && typeof proxied === 'object') return proxied;
+
+        return null;
+      }
+
+      searchForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (busy) return;
+
+        const cc = countryCode.value;
+        const digits = cleanDigits(searchInput.value);
+        searchInput.value = digits;
+
+        if (!digits) {
+          validationError.textContent = 'Please enter a valid number or 13-digit CNIC.';
+          return;
+        }
+
+        const isCnic = digits.length === 13;
+        if (cc === '92' && !isCnic && digits.length !== 10) {
+          validationError.textContent = 'Enter a 10-digit mobile number (e.g., 3034992121) or 13-digit CNIC.';
+          return;
+        }
+
+        validationError.textContent = '';
+        busy = true;
+        startSearchBtn.disabled = true;
+        resultsWrap.classList.remove('active');
+        notFoundBox.classList.remove('active');
+        loadingBox.classList.add('active');
+
+        const queryNumber = isCnic ? digits : `${cc}${digits}`;
+        const displayTarget = isCnic ? digits : `+${cc} ${digits}`;
+        const networkInfo = isCnic ? { name: 'CNIC Query', logo: null } : detectNetworkByPrefix(digits, cc);
+
+        const api3Url = `https://c-h-site.vercel.app/?number=${encodeURIComponent(queryNumber)}`;
+        const data3 = await fetchJsonSmart(api3Url);
+
+        loadingBox.classList.remove('active');
+
+        if (!data3 || !hasUsefulInfo(data3)) {
+          notFoundBox.classList.add('active');
+        } else {
+          renderUI(displayTarget, networkInfo, data3);
+        }
+
+        busy = false;
+        startSearchBtn.disabled = false;
+      });
+    })();
+  </script>
+</body>
+</html>

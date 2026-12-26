@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTGM CYBER PORTAL | FTGM CYBER DB 3</title>
+    <meta name="description" content="FTGM CYBER PORTAL (ftgmdb.pages.dev) - Dedicated FTGM CYBER DB 3 Intelligence &amp; Database Search Portal by FTGM.">
+    <meta name="keywords" content="FTGM CYBER PORTAL, ftgmdb.pages.dev, FTGM CYBER DB 3, Caller Intelligence, Phone Number Database Search">
+    <meta name="author" content="Rana Faisal Ali (FTGM)">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
+    <link rel="canonical" href="https://ftgmdb.pages.dev/">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="ftgmcyberportal.png">
+    <link rel="shortcut icon" type="image/png" href="ftgmcyberportal.png">
+    <link rel="apple-touch-icon" href="ftgmcyberportal.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://ftgmdb.pages.dev/">
+    <meta property="og:site_name" content="FTGM CYBER PORTAL">
+    <meta property="og:title" content="FTGM CYBER PORTAL | FTGM CYBER DB 3">
+    <meta property="og:description" content="Fast, clean, and dedicated FTGM CYBER DB 3 lookup portal at ftgmdb.pages.dev.">
+    <meta property="og:image" content="ftgmcyberportal.png">
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/milker" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <style>
+        :root {
+            --bg-main: #0b1120;
+            --bg-surface: rgba(15, 23, 42, 0.78);
+            --bg-card: #111a2e;
+            --bg-elevated: rgba(30, 41, 59, 0.7);
+            --border-subtle: rgba(148, 163, 184, 0.16);
+            --border-glow: rgba(56, 189, 248, 0.35);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --accent-violet: #8b5cf6;
+            --accent-emerald: #10b981;
+            --accent-rose: #f43f5e;
+            --accent-amber: #f59e0b;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --radius-sm: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -15%, rgba(59, 130, 246, 0.22), transparent),
+                radial-gradient(circle at 85% 20%, rgba(139, 92, 246, 0.16), transparent 38%),
+                radial-gradient(circle at 12% 85%, rgba(6, 182, 212, 0.12), transparent 40%),
+                linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 38px 38px, 38px 38px;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 36px 18px 64px;
+            flex: 1;
+        }
+
+        /* Status Pill */
+        .top-pill-wrap {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: pulseDot 2s infinite;
+        }
+
+        /* Hero Card */
+        .hero-section {
+            background: var(--bg-surface);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 40px 26px 34px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            margin-bottom: 26px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.55s ease-out;
+        }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 15%;
+            right: 15%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), var(--accent-blue), var(--accent-violet), transparent);
+        }
+
+        .hero-title {
+            font-family: 'Milker', 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(22px, 5.2vw, 44px);
+            font-weight: 400;
+            letter-spacing: 1.4px;
+            line-height: 1.15;
+            margin-bottom: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+            gap: 10px;
+            max-width: 100%;
+        }
+
+        .title-ftgm-box {
+            font-family: 'Milker', 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: #ffffff;
+            padding: 6px 14px;
+            border-radius: 10px;
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.35);
+        }
+
+        .title-portal-text {
+            font-family: 'Milker', 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 50%, #c084fc 80%, #f8fafc 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s linear infinite;
+        }
+
+        .hero-subtitle {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 26px;
+        }
+
+        .hero-subtitle strong {
+            color: #38bdf8;
+            font-weight: 800;
+        }
+
+        /* Search Bar */
+        .search-wrapper {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .search-card {
+            background: rgba(11, 17, 32, 0.8);
+            border: 1.5px solid rgba(148, 163, 184, 0.22);
+            border-radius: 18px;
+            padding: 8px;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .search-card:focus-within {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.16), 0 12px 30px rgba(6, 182, 212, 0.12);
+        }
+
+        .search-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cc-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0 12px;
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            height: 56px;
+        }
+
+        .cc-wrap i {
+            color: var(--accent-cyan);
+            font-size: 15px;
+        }
+
+        .cc-select {
+            border: none;
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 800;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .cc-select option {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        .input-box-wrap {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            background: rgba(30, 41, 59, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 0 12px;
+            height: 56px;
+            min-width: 0;
+        }
+
+        .input-box-wrap i.prefix-icon {
+            color: #a78bfa;
+            font-size: 15px;
+            margin-right: 10px;
+        }
+
+        .search-input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-primary);
+            outline: none;
+            min-width: 0;
+            height: 100%;
+            letter-spacing: 0.3px;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .mini-input-btn {
+            background: rgba(59, 130, 246, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            margin-left: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .mini-input-btn:hover {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        .clear-btn {
+            display: none;
+            background: rgba(244, 63, 94, 0.14);
+            border-color: rgba(244, 63, 94, 0.3);
+            color: #fb7185;
+        }
+
+        .clear-btn:hover {
+            background: var(--accent-rose);
+            color: #ffffff;
+            border-color: var(--accent-rose);
+        }
+
+        .btn-search {
+            height: 56px;
+            padding: 0 26px;
+            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+            color: #ffffff;
+            border: none;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+            box-shadow: 0 8px 22px rgba(37, 99, 235, 0.32);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+        }
+
+        .btn-search:hover:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(124, 58, 237, 0.42);
+            filter: brightness(1.06);
+        }
+
+        .btn-search:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .error-text {
+            text-align: center;
+            font-size: 13px;
+            color: #fb7185;
+            margin-top: 10px;
+            font-weight: 700;
+            min-height: 20px;
+        }
+
+        /* Loading State */
+        .loading-box {
+            display: none;
+            max-width: 520px;
+            margin: 0 auto 24px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 44px 20px 36px;
+            text-align: center;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+        }
+
+        .loading-box.active {
+            display: block;
+            animation: fadeUp 0.3s ease;
+        }
+
+        .loader-orbit {
+            position: relative;
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 22px;
+        }
+
+        .orbit-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2.5px dashed rgba(56, 189, 248, 0.45);
+            animation: spin 4s linear infinite;
+        }
+
+        .orbit-ring-inner {
+            position: absolute;
+            inset: 14px;
+            border-radius: 50%;
+            border: 2.5px solid transparent;
+            border-top-color: #8b5cf6;
+            border-right-color: #06b6d4;
+            animation: spinReverse 1.6s linear infinite;
+        }
+
+        .orbit-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #38bdf8;
+            text-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+        }
+
+        .loading-label {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .loading-sub {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+
+        /* Not Found State */
+        .not-found-box {
+            display: none;
+            max-width: 540px;
+            margin: 0 auto 24px;
+            background: var(--bg-surface);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            border-radius: var(--radius-lg);
+            padding: 36px 24px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(244, 63, 94, 0.1);
+        }
+
+        .not-found-box.active {
+            display: block;
+            animation: fadeUp 0.35s ease;
+        }
+
+        .nf-icon-badge {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 14px;
+            border-radius: 18px;
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.3);
+            color: #fb7185;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+        }
+
+        .not-found-box h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #fb7185;
+            margin-bottom: 8px;
+        }
+
+        .not-found-box p {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            max-width: 420px;
+            margin: 0 auto;
+        }
+
+        /* Results Section */
+        .results-wrap {
+            display: none;
+        }
+
+        .results-wrap.active {
+            display: block;
+            animation: fadeUp 0.4s ease-out;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--bg-surface);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+        }
+
+        .query-badge {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section-plain-logo {
+            height: 28px;
+            width: auto;
+            max-width: 64px;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px;
+        }
+
+        .target-pill {
+            background: rgba(59, 130, 246, 0.18);
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            color: #93c5fd;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+        }
+
+        .action-btns-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-action-top {
+            padding: 9px 16px;
+            background: rgba(30, 41, 59, 0.9);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-action-top:hover:not(:disabled) {
+            background: rgba(51, 65, 85, 0.95);
+            border-color: rgba(148, 163, 184, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-action-top.png-btn {
+            background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #ffffff;
+        }
+
+        .btn-action-top.png-btn:hover:not(:disabled) {
+            filter: brightness(1.08);
+        }
+
+        /* Single Focused Card: FTGM CYBER DB 3 */
+        .capture-wrapper {
+            background: var(--bg-main);
+            border-radius: var(--radius-lg);
+            padding: 4px;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 24px 22px 16px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #06b6d4, #3b82f6, #8b5cf6, #10b981);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .card-title-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .card-title-clean {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+
+        .verified-badge-icon {
+            color: #38bdf8;
+            font-size: 18px;
+        }
+
+        .db-tag {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(139, 92, 246, 0.18);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            color: #c4b5fd;
+        }
+
+        .btn-copy-card {
+            padding: 7px 14px;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.32);
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #38bdf8;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-copy-card:hover {
+            background: #0284c7;
+            color: #ffffff;
+            border-color: #0284c7;
+        }
+
+        /* Network Banner */
+        .network-badge-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 12px 14px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: var(--radius-sm);
+            margin-bottom: 16px;
+        }
+
+        .network-info-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #93c5fd;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .network-png {
+            height: 28px;
+            width: auto;
+            max-width: 76px;
+            object-fit: contain;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 2px 6px;
+        }
+
+        /* Data Grid */
+        .fields-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 12px;
+        }
+
+        .field-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 14px;
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-sm);
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+
+        .field-row:hover {
+            border-color: rgba(56, 189, 248, 0.35);
+            background: rgba(30, 41, 59, 0.72);
+        }
+
+        .field-content {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .field-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .ic-blue { color: #60a5fa; }
+        .ic-emerald { color: #34d399; }
+        .ic-purple { color: #c084fc; }
+        .ic-amber { color: #fbbf24; }
+        .ic-rose { color: #fb7185; }
+        .ic-cyan { color: #22d3ee; }
+
+        .field-val {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .field-val.na {
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .field-val a {
+            color: #38bdf8;
+            text-decoration: none;
+            border-bottom: 1px dashed rgba(56, 189, 248, 0.5);
+        }
+
+        .field-val a:hover {
+            color: #7dd3fc;
+            border-bottom-style: solid;
+        }
+
+        .btn-copy-item {
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .btn-copy-item:hover {
+            background: var(--accent-blue);
+            color: #ffffff;
+            border-color: var(--accent-blue);
+        }
+
+        .record-block {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px dashed rgba(148, 163, 184, 0.25);
+        }
+
+        .record-block:first-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+
+        .record-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            color: #ffffff;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            padding: 4px 12px;
+            border-radius: 7px;
+            margin-bottom: 12px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        .card-watermark {
+            margin-top: 20px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 24px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(11, 17, 32, 0.9);
+        }
+
+        .footer-socials {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .social-icon-only {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            text-decoration: none;
+            color: #ffffff;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .social-icon-only:hover {
+            transform: translateY(-3px);
+        }
+
+        .social-yt { background: #dc2626; box-shadow: 0 6px 16px rgba(220, 38, 38, 0.3); }
+        .social-wa { background: #16a34a; box-shadow: 0 6px 16px rgba(22, 163, 74, 0.3); }
+        .social-tg { background: #0284c7; box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3); }
+
+        @keyframes shimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(14px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 640px) {
+            .container {
+                padding: 24px 12px 48px;
+            }
+            .hero-section {
+                padding: 28px 14px 24px;
+            }
+            .hero-title {
+                font-size: clamp(17px, 5.2vw, 24px);
+                letter-spacing: 0.6px;
+                gap: 6px;
+            }
+            .title-ftgm-box {
+                padding: 4px 10px;
+                border-radius: 7px;
+            }
+            .search-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .btn-search {
+                justify-content: center;
+            }
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .action-btns-group {
+                width: 100%;
+            }
+            .btn-action-top {
+                flex: 1;
+                justify-content: center;
+            }
+            .fields-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="top-pill-wrap">
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                <span>FTGM CYBER DB 3 &bull; Live Node</span>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <header class="hero-section">
+            <h1 class="hero-title">
+                <span class="title-ftgm-box">FTGM</span>
+                <span class="title-portal-text">CYBER PORTAL</span>
+            </h1>
+
+            <p class="hero-subtitle">Dedicated <strong>FTGM CYBER DB 3</strong> Intelligence Search</p>
+
+            <div class="search-wrapper">
+                <form id="searchForm" class="search-card" novalidate>
+                    <div class="search-row">
+                        <div class="cc-wrap">
+                            <i class="fa-solid fa-globe"></i>
+                            <select id="countryCode" class="cc-select" aria-label="Country Code">
+                                <option value="92" selected>+92</option>
+                                <option value="91">+91</option>
+                                <option value="1">+1</option>
+                                <option value="44">+44</option>
+                                <option value="971">+971</option>
+                                <option value="966">+966</option>
+                            </select>
+                        </div>
+
+                        <div class="input-box-wrap">
+                            <i class="fa-solid fa-magnifying-glass prefix-icon"></i>
+                            <input
+                                type="tel"
+                                id="searchInput"
+                                class="search-input"
+                                placeholder="Enter 10-digit mobile (3034992121) or 13-digit CNIC..."
+                                autocomplete="off"
+                                inputmode="numeric"
+                                maxlength="15"
+                            >
+                            <button type="button" id="pasteBtn" class="mini-input-btn" title="Paste" aria-label="Paste">
+                                <i class="fa-solid fa-paste"></i>
+                            </button>
+                            <button type="button" id="clearBtn" class="mini-input-btn clear-btn" title="Clear" aria-label="Clear">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <button type="submit" id="startSearchBtn" class="btn-search">
+                            <i class="fa-solid fa-bolt"></i>
+                            <span>SEARCH DB 3</span>
+                        </button>
+                    </div>
+                </form>
+                <div id="validationError" class="error-text"></div>
+            </div>
+        </header>
+
+        <!-- Loading Box -->
+        <div id="loadingBox" class="loading-box" aria-live="polite">
+            <div class="loader-orbit">
+                <div class="orbit-ring"></div>
+                <div class="orbit-ring-inner"></div>
+                <div class="orbit-center">
+                    <i class="fa-solid fa-database"></i>
+                </div>
+            </div>
+            <div class="loading-label">Querying FTGM CYBER DB 3...</div>
+            <div class="loading-sub">Fetching verified records from ftgmdb.pages.dev</div>
+        </div>
+
+        <!-- Not Found Box -->
+        <section id="notFoundBox" class="not-found-box">
+            <div class="nf-icon-badge">
+                <i class="fa-solid fa-database"></i>
+            </div>
+            <h2>NO RECORD FOUND</h2>
+            <p>No intelligence record was returned from FTGM CYBER DB 3 for this query. Please verify the number or try again shortly.</p>
+        </section>
+
+        <!-- Results Dashboard (FTGM CYBER DB 3 Only) -->
+        <section id="resultsWrap" class="results-wrap">
+            <div class="top-bar">
+                <div class="query-badge">
+                    <img src="ftgmcyberportal.png" alt="FTGM" class="section-plain-logo" onerror="this.style.display='none'">
+                    <span>Target Query:</span>
+                    <span class="target-pill" id="targetLabel">-</span>
+                </div>
+                <div class="action-btns-group">
+                    <button type="button" id="savePngBtn" class="btn-action-top png-btn">
+                        <i class="fa-solid fa-image"></i> Save PNG
+                    </button>
+                    <button type="button" id="copyAllBtn" class="btn-action-top">
+                        <i class="fa-regular fa-copy"></i> Copy All
+                    </button>
+                </div>
+            </div>
+
+            <div class="capture-wrapper" id="captureArea">
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-title-group">
+                            <img src="ftgmcyberportal.png" alt="FTGM CYBER DB 3" class="section-plain-logo" onerror="this.style.display='none'">
+                            <span class="card-title-clean">
+                                <span>FTGM CYBER DB 3</span>
+                                <i class="fa-solid fa-circle-check verified-badge-icon" title="Verified"></i>
+                            </span>
+                            <span class="db-tag">Only Active Result</span>
+                        </div>
+                        <button type="button" class="btn-copy-card" id="copyCardBtn">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+
+                    <div id="networkBannerSlot"></div>
+                    <div id="secApi3"></div>
+
+                    <div class="card-watermark">Verified Record From ftgmdb.pages.dev &bull; FTGM CYBER DB 3</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="footer-socials">
+            <a href="https://youtube.com/@ftgmtech?si=uhVG51G2UNOElHku" target="_blank" rel="noopener noreferrer" class="social-icon-only social-yt" aria-label="YouTube">
+                <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="https://whatsapp.com/channel/0029VbDQFi9KmCPUDQEwVW2W" target="_blank" rel="noopener noreferrer" class="social-icon-only social-wa" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://t.me/FTGMHACKS" target="_blank" rel="noopener noreferrer" class="social-icon-only social-tg" aria-label="Telegram">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+        </div>
+        <div>&copy; 2026 FTGM CYBER PORTAL &mdash; FTGM CYBER DB 3 | ftgmdb.pages.dev</div>
+    </footer>
+
+    <script>
+        (function () {
+            const searchForm = document.getElementById('searchForm');
+            const countryCode = document.getElementById('countryCode');
+            const searchInput = document.getElementById('searchInput');
+            const pasteBtn = document.getElementById('pasteBtn');
+            const clearBtn = document.getElementById('clearBtn');
+            const startSearchBtn = document.getElementById('startSearchBtn');
+            const validationError = document.getElementById('validationError');
+            const loadingBox = document.getElementById('loadingBox');
+            const notFoundBox = document.getElementById('notFoundBox');
+            const resultsWrap = document.getElementById('resultsWrap');
+            const targetLabel = document.getElementById('targetLabel');
+            const copyAllBtn = document.getElementById('copyAllBtn');
+            const copyCardBtn = document.getElementById('copyCardBtn');
+            const savePngBtn = document.getElementById('savePngBtn');
+            const captureArea = document.getElementById('captureArea');
+            const networkBannerSlot = document.getElementById('networkBannerSlot');
+            const secApi3 = document.getElementById('secApi3');
+
+            let busy = false;
+            let savedReport = { target: '', text: '' };
+
+            function detectNetworkByPrefix(digits, cc) {
+                if (cc !== '92' || digits.length !== 10) {
+                    return { name: 'Telecom Network', logo: null };
+                }
+                const prefix = digits.slice(0, 3);
+                const jazzCodes = ['300','301','302','303','304','305','306','307','308','309','320','321','322','323','324','325','326','327','328','329'];
+                const zongCodes = ['310','311','312','313','314','315','316','317','318','319'];
+                const ufoneCodes = ['330','331','332','333','334','335','336','337','338','339'];
+                const telenorCodes = ['340','341','342','343','344','345','346','347','348','349'];
+
+                if (jazzCodes.includes(prefix)) return { name: 'Jazz / Warid', logo: 'jazz.png' };
+                if (zongCodes.includes(prefix)) return { name: 'Zong 4G', logo: 'zong.png' };
+                if (ufoneCodes.includes(prefix)) return { name: 'Ufone 4G', logo: 'ufone.png' };
+                if (telenorCodes.includes(prefix)) return { name: 'Telenor', logo: 'telenor.png' };
+                if (prefix === '355') return { name: 'SCOM', logo: 'scom.png' };
+                if (prefix === '370') return { name: 'ONIC', logo: 'onic.png' };
+                return { name: 'Pakistan Network', logo: null };
+            }
+
+            function cleanDigits(val) {
+                let d = String(val || '').replace(/\D/g, '');
+                const cc = countryCode.value;
+                if (cc === '92' && d.startsWith('92') && d.length === 12) {
+                    d = d.slice(2);
+                }
+                if (d.startsWith('0') && d.length <= 11) {
+                    d = d.replace(/^0+/, '');
+                }
+                return d;
+            }
+
+            searchInput.addEventListener('input', () => {
+                validationError.textContent = '';
+                const cleaned = cleanDigits(searchInput.value);
+                searchInput.value = cleaned;
+                clearBtn.style.display = cleaned.length > 0 ? 'inline-flex' : 'none';
+            });
+
+            pasteBtn.addEventListener('click', async () => {
+                try {
+                    const clip = await navigator.clipboard.readText();
+                    if (clip) {
+                        const cleaned = cleanDigits(clip);
+                        searchInput.value = cleaned;
+                        clearBtn.style.display = cleaned.length > 0 ? 'inline-flex' : 'none';
+                        validationError.textContent = '';
+                    }
+                } catch {
+                    searchInput.focus();
+                }
+            });
+
+            clearBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                clearBtn.style.display = 'none';
+                validationError.textContent = '';
+                searchInput.focus();
+            });
+
+            function copyText(txt, btnEl) {
+                if (!txt || txt === 'Not Available') return;
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(txt);
+                } else {
+                    const ta = document.createElement('textarea');
+                    ta.value = txt;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                }
+                if (btnEl) {
+                    const old = btnEl.innerHTML;
+                    btnEl.innerHTML = '<i class="fa-solid fa-check"></i>';
+                    setTimeout(() => { btnEl.innerHTML = old; }, 1200);
+                }
+            }
+
+            savePngBtn.addEventListener('click', async () => {
+                if (typeof html2canvas === 'undefined') {
+                    alert('PNG library is still loading. Please try again.');
+                    return;
+                }
+                const oldHtml = savePngBtn.innerHTML;
+                savePngBtn.disabled = true;
+                savePngBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+                try {
+                    const canvas = await html2canvas(captureArea, {
+                        backgroundColor: '#0b1120',
+                        scale: 2,
+                        useCORS: true
+                    });
+                    const link = document.createElement('a');
+                    const cleanTarget = (savedReport.target || 'result').replace(/[^a-zA-Z0-9]/g, '_');
+                    link.download = `FTGM_CYBER_DB3_${cleanTarget}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                } catch {
+                    alert('Unable to generate PNG image.');
+                } finally {
+                    savePngBtn.disabled = false;
+                    savePngBtn.innerHTML = oldHtml;
+                }
+            });
+
+            function fmt(v) {
+                if (v === null || v === undefined) return 'Not Available';
+                if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+                if (typeof v === 'object') return JSON.stringify(v);
+                const s = String(v).trim();
+                if (!s || s.toLowerCase() === 'null' || s.toLowerCase() === 'undefined') return 'Not Available';
+                return s;
+            }
+
+            function esc(s) {
+                const d = document.createElement('div');
+                d.textContent = s;
+                return d.innerHTML;
+            }
+
+            function formatKeyLabel(key) {
+                return String(key)
+                    .replace(/[_-]+/g, ' ')
+                    .replace(/([a-z])([A-Z])/g, '$1 $2')
+                    .replace(/\b\w/g, ch => ch.toUpperCase())
+                    .trim();
+            }
+
+            function getColorfulIconForField(label) {
+                const l = label.toLowerCase();
+                if (l.includes('name')) return 'fa-solid fa-user-tie ic-blue';
+                if (l.includes('mobile') || l.includes('number') || l.includes('phone')) return 'fa-solid fa-phone-volume ic-emerald';
+                if (l.includes('cnic') || l.includes('nic')) return 'fa-solid fa-id-card ic-purple';
+                if (l.includes('address') || l.includes('location') || l.includes('city')) return 'fa-solid fa-location-dot ic-rose';
+                if (l.includes('status')) return 'fa-solid fa-signal ic-cyan';
+                if (l.includes('website') || l.includes('url')) return 'fa-solid fa-globe ic-blue';
+                if (l.includes('developer') || l.includes('contact')) return 'fa-solid fa-code ic-amber';
+                return 'fa-solid fa-circle-dot ic-purple';
+            }
+
+            function rowHtml(label, val, isLink = false) {
+                const text = fmt(val);
+                const isNa = text === 'Not Available';
+                const safe = esc(text);
+                const iconClass = getColorfulIconForField(label);
+                let valHtml = safe;
+                if (!isNa && isLink && /^https?:\/\//i.test(text)) {
+                    valHtml = `<a href="${safe}" target="_blank" rel="noopener noreferrer">${safe}</a>`;
+                }
+                return `
+                    <div class="field-row">
+                        <div class="field-content">
+                            <div class="field-label"><i class="${iconClass}"></i> ${esc(label)}</div>
+                            <div class="field-val ${isNa ? 'na' : ''}">${valHtml}</div>
+                        </div>
+                        <button type="button" class="btn-copy-item" data-copy="${safe}" title="Copy">
+                            <i class="fa-regular fa-copy"></i>
+                        </button>
+                    </div>
+                `;
+            }
+
+            function renderDynamicPayload(payload) {
+                if (!payload || typeof payload !== 'object') {
+                    return {
+                        html: `<div class="fields-grid">${rowHtml('Response Status', 'Not Available')}</div>`,
+                        text: 'Response Status: Not Available'
+                    };
+                }
+
+                const lines = [];
+
+                const buildSection = (node, prefix = '') => {
+                    if (Array.isArray(node)) {
+                        if (node.length === 0) {
+                            lines.push(`${prefix || 'Records'}: Not Available`);
+                            return `<div class="fields-grid">${rowHtml(prefix || 'Records', 'Not Available')}</div>`;
+                        }
+                        return node.map((item, idx) => {
+                            if (item && typeof item === 'object') {
+                                lines.push(`[Record #${idx + 1}]`);
+                                return `
+                                    <div class="record-block">
+                                        <div class="record-tag"><i class="fa-solid fa-folder-open"></i> Record #${idx + 1}</div>
+                                        ${buildSection(item, '')}
+                                    </div>
+                                `;
+                            }
+                            const lbl = prefix ? `${prefix} #${idx + 1}` : `Item #${idx + 1}`;
+                            lines.push(`${lbl}: ${fmt(item)}`);
+                            return `<div class="fields-grid">${rowHtml(lbl, item)}</div>`;
+                        }).join('');
+                    }
+
+                    const flatRows = [];
+                    const nestedBlocks = [];
+
+                    for (const [k, v] of Object.entries(node)) {
+                        const label = formatKeyLabel(k);
+                        if (v !== null && typeof v === 'object') {
+                            nestedBlocks.push(buildSection(v, label));
+                        } else {
+                            const isUrl = typeof v === 'string' && /^https?:\/\//i.test(v.trim());
+                            flatRows.push(rowHtml(label, v, isUrl));
+                            lines.push(`${label}: ${fmt(v)}`);
+                        }
+                    }
+
+                    let out = '';
+                    if (flatRows.length > 0) {
+                        out += `<div class="fields-grid">${flatRows.join('')}</div>`;
+                    }
+                    if (nestedBlocks.length > 0) {
+                        out += nestedBlocks.join('');
+                    }
+                    return out;
+                };
+
+                const html = buildSection(payload) || `<div class="fields-grid">${rowHtml('Response Status', 'Not Available')}</div>`;
+                return { html, text: lines.join('\n') };
+            }
+
+            function hasUsefulInfo(api3) {
+                const ignore = [
+                    'status', 'searchstatus', 'query', 'querynumber', 'number',
+                    'cached', 'cachedstatus', 'stale', 'stalestatus',
+                    'developer', 'mainwebsite', 'website', 'contact', 'message', 'success', 'error'
+                ];
+                const check = (node) => {
+                    if (!node || typeof node !== 'object') return false;
+                    for (const [k, v] of Object.entries(node)) {
+                        const nk = k.toLowerCase().replace(/[^a-z0-9]/g, '');
+                        if (ignore.includes(nk)) continue;
+                        if (Array.isArray(v)) {
+                            if (v.some(item => check(item))) return true;
+                        } else if (v && typeof v === 'object') {
+                            if (check(v)) return true;
+                        } else if (v !== null && v !== undefined) {
+                            const s = String(v).trim().toLowerCase();
+                            if (s && !['null', 'undefined', 'not available', 'not found', 'n/a', 'none', 'false', '0', 'failed', 'no record found'].includes(s)) {
+                                return true;
+                            }
+                        }
+                    }
+                    return false;
+                };
+                return check(api3);
+            }
+
+            function renderUI(targetText, networkInfo, a3Raw) {
+                networkBannerSlot.innerHTML = networkInfo && networkInfo.name
+                    ? `<div class="network-badge-bar">
+                           <div class="network-info-left">
+                               <i class="fa-solid fa-tower-cell"></i>
+                               <span>${esc(networkInfo.name)}</span>
+                           </div>
+                           ${networkInfo.logo ? `<img src="${esc(networkInfo.logo)}" alt="${esc(networkInfo.name)}" class="network-png" onerror="this.style.display='none'">` : ''}
+                       </div>`
+                    : '';
+
+                const rendered = renderDynamicPayload(a3Raw);
+                secApi3.innerHTML = rendered.html;
+
+                savedReport = {
+                    target: targetText,
+                    text: rendered.text
+                };
+
+                targetLabel.textContent = targetText;
+                resultsWrap.classList.add('active');
+            }
+
+            document.addEventListener('click', (e) => {
+                const itemBtn = e.target.closest('.btn-copy-item');
+                if (itemBtn) {
+                    copyText(itemBtn.getAttribute('data-copy'), itemBtn);
+                }
+            });
+
+            copyCardBtn.addEventListener('click', () => {
+                if (savedReport.text) copyText(savedReport.text, copyCardBtn);
+            });
+
+            copyAllBtn.addEventListener('click', () => {
+                if (!savedReport.target) return;
+                const all = [
+                    `FTGM CYBER PORTAL - ${savedReport.target}`,
+                    `Record From ftgmdb.pages.dev`,
+                    ``,
+                    `[FTGM CYBER DB 3]`,
+                    savedReport.text
+                ].join('\n');
+                copyText(all, copyAllBtn);
+            });
+
+            async function tryDirectJson(url, timeoutMs = 13000) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                try {
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) return null;
+                    const text = await res.text();
+                    return JSON.parse(text);
+                } catch {
+                    clearTimeout(timer);
+                    return null;
+                }
+            }
+
+            async function fetchJsonSmart(url) {
+                const direct = await tryDirectJson(url, 13000);
+                if (direct && typeof direct === 'object') return direct;
+
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+                const proxied = await tryDirectJson(proxyUrl, 15000);
+                if (proxied && typeof proxied === 'object') return proxied;
+
+                return null;
+            }
+
+            searchForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (busy) return;
+
+                const cc = countryCode.value;
+                const digits = cleanDigits(searchInput.value);
+                searchInput.value = digits;
+
+                if (!digits) {
+                    validationError.textContent = 'Please enter a valid number or 13-digit CNIC.';
+                    return;
+                }
+
+                const isCnic = digits.length === 13;
+                if (cc === '92' && !isCnic && digits.length !== 10) {
+                    validationError.textContent = 'Enter a 10-digit mobile number (e.g., 3034992121) or 13-digit CNIC.';
+                    return;
+                }
+
+                validationError.textContent = '';
+                busy = true;
+                startSearchBtn.disabled = true;
+                resultsWrap.classList.remove('active');
+                notFoundBox.classList.remove('active');
+                loadingBox.classList.add('active');
+
+                const queryNumber = isCnic ? digits : `${cc}${digits}`;
+                const displayTarget = isCnic ? digits : `+${cc} ${digits}`;
+                const networkInfo = isCnic ? { name: 'CNIC Query', logo: null } : detectNetworkByPrefix(digits, cc);
+
+                const api3Url = `https://c-h-site.vercel.app/?number=${encodeURIComponent(queryNumber)}`;
+                const data3 = await fetchJsonSmart(api3Url);
+
+                loadingBox.classList.remove('active');
+
+                if (!data3 || !hasUsefulInfo(data3)) {
+                    notFoundBox.classList.add('active');
+                } else {
+                    renderUI(displayTarget, networkInfo, data3);
+                }
+
+                busy = false;
+                startSearchBtn.disabled = false;
+            });
+        })();
+    </script>
+</body>
+</html>

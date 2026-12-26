@@ -11,6 +11,13 @@ app.use("/js/config/tools.config.js", (req, res, next) => {
   next();
 });
 
+app.get("/download/ftgm-cyber-portal.html", (req, res) => {
+  return res.download(
+    path.join(ROOT_DIR, "downloads", "ftgm-cyber-portal.html"),
+    "ftgm-cyber-portal.html"
+  );
+});
+
 app.use(
   express.static(ROOT_DIR, {
     extensions: ["html"],
