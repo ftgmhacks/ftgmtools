@@ -2,7 +2,7 @@ const T = (name, icon, url, category = "other") => ({ name, icon, url, category 
 
 const FTGM_TOOLS = [
   T("Quran Recitation", "quran-recitation.png", "quranpak.html", "other"),
-  T("True Caller", "true-caller.png", "ftgm-caller.html", "other"),
+  T("True Caller", "tc.png", "ftgm-caller.html", "other"),
   T("Pak Sim Data", "pak-sim-data.png", "https://ftgmdb.pages.dev", "other"),
   T("Pak Digital", "pak-digital.store.png", "https://pak-digital.store/", "social"),
   T("FTGM HACKBAR", "ftgm-hackbar.png", "https://ftgm-hackbar.pages.dev", "dev"),
